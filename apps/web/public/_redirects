@@ -1,0 +1,9 @@
+# Workers Static Assets redirects (copied to out/ by `next build`).
+# The site was Thai-only at /docs/, /learn/, /about/ until 20 Dec 2026; pages now live under
+# /{lang}/. Old links keep working by sending them to the Thai pages they used to be.
+/docs        /th/docs/        301
+/docs/*      /th/docs/:splat  301
+/learn       /th/learn/       301
+/learn/      /th/learn/       301
+/about       /th/about/       301
+/about/      /th/about/       301

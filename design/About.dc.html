@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>About ES.API.IO</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{text-wrap:balance}
+body{margin:0;background:#FAEDCD}
+a{color:var(--link)}a:hover{color:var(--link-hover)}
+@keyframes orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes orbitR{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.35);opacity:.35}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}}
+@keyframes spinIn{from{opacity:0;transform:rotate(-90deg) scale(.6)}}
+@keyframes flowDash{to{stroke-dashoffset:-24}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(212,163,115,.55)}70%,100%{box-shadow:0 0 0 10px rgba(212,163,115,0)}}
+@keyframes blinkDot{50%{opacity:.25}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}.d4{animation-delay:.3s}.d5{animation-delay:.38s}
+.btn{transition:transform .18s ease,box-shadow .2s ease,filter .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(43,31,20,.18)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.nav-a{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;padding-bottom:2px;transition:background-size .25s ease,color .2s}
+.nav-a:hover,.nav-a[aria-current]{background-size:100% 2px}
+.icon-btn{transition:transform .2s ease,background-color .2s}
+.icon-btn:hover{transform:rotate(-12deg)}
+.icon-btn svg{animation:spinIn .35s ease-out}
+.row{transition:background-color .2s ease,padding-left .25s ease}
+.row:hover{background-color:var(--tint);padding-left:14px!important}
+.lift{transition:transform .2s ease,box-shadow .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(43,31,20,.14)}
+.pop{animation:popIn .35s ease-out backwards}
+.bar{transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) backwards}
+.flow path{stroke-dasharray:6 6;animation:flowDash 1s linear infinite}
+.ping{animation:ping 1.8s ease-out infinite}
+.dot{animation:blinkDot 1.4s ease-in-out infinite}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div lang="{{ lang }}" style="{{ rootStyle }}">
+
+<header style="border-bottom: 1px solid var(--line)">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px" aria-label="Main">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink)">
+<span style="width: 32px; height: 32px; border-radius: 8px; background: var(--panel); color: #D4A373; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 14px">{ }</span>
+<span style="font-weight: 800; font-size: 18px; letter-spacing: -0.02em">ES.API.IO</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="Main.dc.html" class="nav-a" style="color: var(--ink); text-decoration: none">{{ t.navHome }}</a>
+<a href="Docs.dc.html" class="nav-a" style="color: var(--ink); text-decoration: none">{{ t.navDocs }}</a>
+<a href="Learn.dc.html" class="nav-a" style="color: var(--ink); text-decoration: none">{{ t.navLearn }}</a>
+<a href="About.dc.html" class="nav-a" style="color: var(--link); text-decoration: none; font-weight: 700" aria-current="page">{{ t.navAbout }}</a>
+</div>
+<a href="Learn.dc.html" class="btn" style="padding: 10px 18px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 8px; background: var(--panel); color: var(--on-panel); text-decoration: none; font-weight: 600; font-size: 15px">{{ t.startLearning }}</a>
+<div style="display: flex; align-items: center; gap: 8px">
+<label style="position: relative; display: flex; align-items: center; color: var(--muted)">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ t.language }}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 11px; pointer-events: none"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg>
+<select value="{{ lang }}" onChange="{{ onLang }}" style="min-height: 40px; padding: 0 30px 0 34px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; appearance: none; -webkit-appearance: none">
+<sc-for list="{{ langOptions }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+</select>
+<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 11px; pointer-events: none"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</label>
+<button type="button" class="icon-btn" onClick="{{ toggleTheme }}" aria-label="{{ t.themeToggle }}" aria-pressed="{{ darkAria }}" title="{{ themeTitle }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+</button>
+</div>
+</nav>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 class="rise d1" style="margin: 0; font-size: 56px; line-height: 1.08; letter-spacing: -0.02em; font-weight: 800">{{ t.aboutH1 }}</h1>
+<p style="margin: 0; font-size: 19px; color: var(--muted); max-width: 540px">{{ t.aboutSub }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Learn.dc.html" class="btn" style="padding: 14px 24px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 6px; background: #D4A373; color: #2B1F14; text-decoration: none; font-weight: 700">{{ t.learnInteractive }}</a>
+<a href="Docs.dc.html" class="btn" style="padding: 14px 24px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 6px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 600">{{ t.ctaDocs }}</a>
+</div>
+</div>
+<figure style="flex: 1 1 440px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="border-radius: 8px; background: var(--panel); color: var(--on-panel); font-family: 'IBM Plex Mono', monospace; font-size: 13px; overflow: hidden">
+<div style="padding: 12px 16px; border-bottom: 1px solid #4A3626; color: #E6CFA4; display: flex; flex-wrap: wrap; gap: 6px 14px"><span>GET /v1/users?_region=us-east-1</span><span style="color: #B8D49A">200</span><span>521 ms</span></div>
+<div style="padding: 18px 16px; display: flex; flex-direction: column; gap: 12px" aria-hidden="true">
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 60px; gap: 12px; align-items: center"><span style="color: #E6CFA4">edge</span><div style="position: relative; height: 10px; background: #3A2A1C"><div class="bar d1" style="position: absolute; top: 0; bottom: 0; left: 0; width: 1.5%; background: #E6CFA4"></div></div><span style="text-align: right">8 ms</span></div>
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 60px; gap: 12px; align-items: center"><span style="color: #E6CFA4">region</span><div style="position: relative; height: 10px; background: #3A2A1C"><div class="bar d2" style="position: absolute; top: 0; bottom: 0; left: 1.5%; width: 42.2%; background: repeating-linear-gradient(135deg, #8A6A4E 0 6px, #6E5240 6px 12px)"></div></div><span style="text-align: right">220 ms</span></div>
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 60px; gap: 12px; align-items: center"><span style="color: #E6CFA4">lb</span><div style="position: relative; height: 10px; background: #3A2A1C"><div class="bar d3" style="position: absolute; top: 0; bottom: 0; left: 43.7%; width: 1%; background: #E6CFA4"></div></div><span style="text-align: right">3 ms</span></div>
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 60px; gap: 12px; align-items: center"><span style="color: #E6CFA4">origin</span><div style="position: relative; height: 10px; background: #3A2A1C"><div class="bar d4" style="position: absolute; top: 0; bottom: 0; left: 44.3%; width: 55.7%; background: #D4A373"></div></div><span style="text-align: right">290 ms</span></div>
+</div>
+<pre style="margin: 0; padding: 14px 16px; border-top: 1px solid #4A3626; font-family: inherit; font-size: 12.5px; line-height: 1.7; color: #FAEDCD; white-space: pre-wrap; overflow-wrap: anywhere">x-mock-region: us-east-1
+x-mock-cache: MISS
+x-mock-backend: node-b
+server-timing: edge;dur=8, region;dur=220, lb;dur=3, origin;dur=290</pre>
+</div>
+<figcaption style="font-size: 13px; color: var(--muted)">{{ t.aboutTrace }}</figcaption>
+</figure>
+</section>
+
+<section style="border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.02em; line-height: 1.2">{{ t.principles }}</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 48px">
+<div class="row" style="padding: 20px 0; border-top: 1px solid var(--line)"><dt style="font-weight: 600; font-size: 18px; margin-bottom: 6px">{{ t.p1 }}</dt><dd style="margin: 0; color: var(--muted); font-size: 15px">seed เดิมได้ข้อมูลเดิม เทสจึง reproducible และใช้ในบทเรียนได้</dd></div>
+<div class="row" style="padding: 20px 0; border-top: 1px solid var(--line)"><dt style="font-weight: 600; font-size: 18px; margin-bottom: 6px">{{ t.p2 }}</dt><dd style="margin: 0; color: var(--muted); font-size: 15px">ทุก delay และ cache status ที่ใส่เพิ่ม ถูกเขียนไว้ใน header X-Mock-* และ Server-Timing</dd></div>
+<div class="row" style="padding: 20px 0; border-top: 1px solid var(--line)"><dt style="font-weight: 600; font-size: 18px; margin-bottom: 6px">{{ t.p3 }}</dt><dd style="margin: 0; color: var(--muted); font-size: 15px">ไม่ต้องสมัคร ไม่ต้องมี key สำหรับ tier ฟรี ยิงจาก browser ได้เลย</dd></div>
+<div class="row" style="padding: 20px 0; border-top: 1px solid var(--line)"><dt style="font-weight: 600; font-size: 18px; margin-bottom: 6px">{{ t.p4 }}</dt><dd style="margin: 0; color: var(--muted); font-size: 15px">รูป วิดีโอ และเสียงทั้งหมดเป็น CC0 หรือสร้างเอง ใช้ในงานเดโมได้สบายใจ</dd></div>
+</dl>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.02em; line-height: 1.2">{{ t.howH2 }}</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px">
+<div class="lift" style="flex: 1 1 220px; padding: 22px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 700">1. Edge Worker</span>
+<span style="color: var(--muted); font-size: 15px">เลือก PoP ใกล้ผู้ใช้ เช็ก edge cache และส่งสื่อจาก storage</span>
+</div>
+<svg class="flow" width="56" height="24" viewBox="0 0 56 24" aria-hidden="true" style="align-self: center"><path d="M2 12h44" fill="none" stroke="#D4A373" stroke-width="2.5" stroke-dasharray="6 4" style="animation: dash 1.2s linear infinite"/><path d="M42 5l8 7-8 7" fill="none" stroke="#D4A373" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="lift" style="flex: 1 1 220px; padding: 22px; border-radius: 8px; border: 2px solid #D4A373; background: var(--surface); display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 700">2. Simulation Layer</span>
+<span style="color: var(--muted); font-size: 15px">ใส่ latency ตาม region, เลือก node ผ่าน LB และสุ่ม error ตามที่ขอ</span>
+</div>
+<svg class="flow" width="56" height="24" viewBox="0 0 56 24" aria-hidden="true" style="align-self: center"><path d="M2 12h44" fill="none" stroke="#D4A373" stroke-width="2.5" stroke-dasharray="6 4" style="animation: dash 1.2s linear infinite"/><path d="M42 5l8 7-8 7" fill="none" stroke="#D4A373" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="lift" style="flex: 1 1 220px; padding: 22px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 700">3. Mock Handler</span>
+<span style="color: var(--muted); font-size: 15px">สร้างข้อมูลตาม seed แล้วตอบพร้อม header อธิบายเส้นทาง</span>
+</div>
+</div>
+</section>
+
+<section style="background: var(--panel); color: var(--on-panel)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.02em; line-height: 1.2">{{ t.builtH2 }}</h2>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px">
+<div><p style="margin: 0 0 4px; font-weight: 700">{{ t.aud1 }}</p><p style="margin: 0; color: #E6CFA4; font-size: 15px">ข้อมูลสมจริงและสื่อจริง สำหรับเทส UI, lazy-load และ player</p></div>
+<div><p style="margin: 0 0 4px; font-weight: 700">{{ t.aud2 }}</p><p style="margin: 0; color: #E6CFA4; font-size: 15px">เทส retry, timeout, circuit breaker และ error 4xx/5xx</p></div>
+<div><p style="margin: 0 0 4px; font-weight: 700">{{ t.aud3 }}</p><p style="margin: 0; color: #E6CFA4; font-size: 15px">เห็น cache hit/miss, sticky session และ latency ข้ามภูมิภาค</p></div>
+<div><p style="margin: 0 0 4px; font-weight: 700">{{ t.aud4 }}</p><p style="margin: 0; color: #E6CFA4; font-size: 15px">endpoint ที่คงที่ ใช้ในบทเรียนและคอนเทนต์ได้ซ้ำ</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<h2 style="margin: 0; font-size: 30px; letter-spacing: -0.02em; line-height: 1.25">{{ t.contactH2 }}</h2>
+<p style="margin: 0; color: var(--muted)">{{ t.contactP }}</p>
+</div>
+<a href="Learn.dc.html" class="btn" style="padding: 14px 24px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 6px; background: #D4A373; color: #2B1F14; text-decoration: none; font-weight: 700">{{ t.goLearn }}</a>
+</section>
+
+<footer style="border-top: 1px solid var(--line); background: var(--surface)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; font-size: 14px; color: var(--muted)">
+<span style="font-weight: 800; color: var(--ink)">ES.API.IO</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px"><a href="Main.dc.html">{{ t.navHome }}</a><a href="Docs.dc.html">{{ t.navDocs }}</a><a href="Learn.dc.html">{{ t.navLearn }}</a></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2150}}'>
+const COMMON = {"th": {"navDocs": "Docs", "navHome": "หน้าแรก", "navLearn": "เรียนรู้", "navAbout": "เกี่ยวกับ", "navStatus": "สถานะ", "ctaDocs": "อ่าน API Docs", "language": "ภาษา", "themeToggle": "สลับโหมดมืด", "toLight": "เปลี่ยนเป็นโหมดสว่าง", "toDark": "เปลี่ยนเป็นโหมดมืด"}, "en": {"navDocs": "Docs", "navHome": "Home", "navLearn": "Learn", "navAbout": "About", "navStatus": "Status", "ctaDocs": "Read the docs", "language": "Language", "themeToggle": "Toggle dark mode", "toLight": "Switch to light mode", "toDark": "Switch to dark mode"}, "zh": {"navDocs": "文档", "navHome": "首页", "navLearn": "学习", "navAbout": "关于", "navStatus": "状态", "ctaDocs": "阅读文档", "language": "语言", "themeToggle": "切换深色模式", "toLight": "切换到浅色模式", "toDark": "切换到深色模式"}, "ko": {"navDocs": "문서", "navHome": "홈", "navLearn": "학습", "navAbout": "소개", "navStatus": "상태", "ctaDocs": "문서 읽기", "language": "언어", "themeToggle": "다크 모드 전환", "toLight": "라이트 모드로 전환", "toDark": "다크 모드로 전환"}, "ja": {"navDocs": "ドキュメント", "navHome": "ホーム", "navLearn": "学ぶ", "navAbout": "概要", "navStatus": "ステータス", "ctaDocs": "ドキュメントを読む", "language": "言語", "themeToggle": "ダークモード切り替え", "toLight": "ライトモードに切り替え", "toDark": "ダークモードに切り替え"}, "id": {"navDocs": "Dokumentasi", "navHome": "Beranda", "navLearn": "Belajar", "navAbout": "Tentang", "navStatus": "Status", "ctaDocs": "Baca dokumentasi", "language": "Bahasa", "themeToggle": "Ganti mode gelap", "toLight": "Ganti ke mode terang", "toDark": "Ganti ke mode gelap"}, "es": {"navDocs": "Documentación", "navHome": "Inicio", "navLearn": "Aprender", "navAbout": "Acerca de", "navStatus": "Estado", "ctaDocs": "Leer la documentación", "language": "Idioma", "themeToggle": "Cambiar modo oscuro", "toLight": "Cambiar a modo claro", "toDark": "Cambiar a modo oscuro"}, "fr": {"navDocs": "Documentation", "navHome": "Accueil", "navLearn": "Apprendre", "navAbout": "À propos", "navStatus": "Statut", "ctaDocs": "Lire la documentation", "language": "Langue", "themeToggle": "Basculer le mode sombre", "toLight": "Passer en mode clair", "toDark": "Passer en mode sombre"}};
+const PAGE = {"th": {"startLearning": "เริ่มเรียน", "aboutH1": "API ปลอมที่ทำตัวเหมือน infrastructure จริง", "aboutSub": "ES.API.IO เกิดจากปัญหาเดียว: mock API ทั่วไปตอบเร็วและสมบูรณ์เสมอ แต่ production ไม่เคยเป็นแบบนั้น เราจึงสร้าง mock ที่ช้าได้ พังได้ อยู่ไกลได้ และบอกตรงๆ ว่ากำลังจำลองอะไร", "learnInteractive": "เรียนรู้แบบ interactive", "principles": "หลักการ 4 ข้อ", "p1": "ซ้ำได้ทุกครั้ง", "p2": "จำลองแบบซื่อตรง", "p3": "เริ่มได้ใน 30 วินาที", "p4": "สื่อที่ใช้ได้จริง", "howH2": "ทุก request ผ่านชั้นจำลองก่อนถึง handler", "builtH2": "ใครใช้ ES.API.IO", "aud1": "Frontend และ Mobile", "aud2": "Backend และ QA", "aud3": "DevOps และผู้เรียน Cloud", "aud4": "ผู้สอนและครีเอเตอร์", "contactH2": "พบปัญหาหรืออยากได้ endpoint ใหม่?", "contactP": "ติดต่อทีมได้ที่ [YOUR EMAIL] หรือเปิด issue บน [GITHUB REPO]", "goLearn": "ไปที่หน้า Learn", "aboutTrace": "header จาก request ตัวอย่างหนึ่งครั้ง แถบลายคือ delay ที่จำลองตาม region (ค่าตัวอย่าง)"}, "en": {"startLearning": "Start learning", "aboutH1": "A mock API that behaves like real infrastructure", "aboutSub": "ES.API.IO started from one problem: typical mock APIs are always fast and perfect, but production never is. So we built mocks that can be slow, fail, sit far away, and say plainly what they simulate.", "learnInteractive": "Learn interactively", "principles": "Four principles", "p1": "Reproducible every time", "p2": "Honest simulation", "p3": "Start in 30 seconds", "p4": "Media you can actually use", "howH2": "Every request passes the simulation layer before the handler", "builtH2": "Who uses ES.API.IO", "aud1": "Frontend & mobile", "aud2": "Backend & QA", "aud3": "DevOps & cloud learners", "aud4": "Educators & creators", "contactH2": "Found a problem or need a new endpoint?", "contactP": "Contact the team at [YOUR EMAIL] or open an issue on [GITHUB REPO]", "goLearn": "Go to Learn", "aboutTrace": "Headers from one sample request. The striped bar is the simulated region delay (sample values)."}, "zh": {"startLearning": "开始学习", "aboutH1": "表现得像真实基础设施的模拟 API", "aboutSub": "ES.API.IO 源于一个问题：普通模拟 API 总是又快又完美，但生产环境从来不是这样。所以我们做了会变慢、会出错、会离得很远，并且如实说明自己在模拟什么的 mock。", "learnInteractive": "互动学习", "principles": "四项原则", "p1": "每次都可复现", "p2": "诚实的模拟", "p3": "30 秒上手", "p4": "可放心使用的媒体", "howH2": "每个请求都先经过模拟层再到处理器", "builtH2": "谁在用 ES.API.IO", "aud1": "前端与移动端", "aud2": "后端与 QA", "aud3": "DevOps 与云计算学习者", "aud4": "讲师与创作者", "contactH2": "遇到问题或需要新的端点？", "contactP": "请发邮件至 [YOUR EMAIL] 或在 [GITHUB REPO] 提交 issue", "goLearn": "前往学习页", "aboutTrace": "一次示例请求的响应头。条纹部分是按区域模拟的延迟（示例值）。"}, "ko": {"startLearning": "학습 시작", "aboutH1": "실제 인프라처럼 동작하는 Mock API", "aboutSub": "ES.API.IO는 한 가지 문제에서 시작했습니다. 일반 Mock API는 항상 빠르고 완벽하지만 프로덕션은 결코 그렇지 않죠. 그래서 느려질 수도, 실패할 수도, 멀리 있을 수도 있고 무엇을 시뮬레이션하는지 솔직히 알려 주는 Mock을 만들었습니다.", "learnInteractive": "인터랙티브로 배우기", "principles": "네 가지 원칙", "p1": "언제나 재현 가능", "p2": "정직한 시뮬레이션", "p3": "30초 만에 시작", "p4": "마음껏 쓸 수 있는 미디어", "howH2": "모든 요청은 핸들러 전에 시뮬레이션 레이어를 거칩니다", "builtH2": "누가 ES.API.IO를 쓰나요", "aud1": "프론트엔드·모바일", "aud2": "백엔드·QA", "aud3": "DevOps·클라우드 학습자", "aud4": "강사·크리에이터", "contactH2": "문제가 있거나 새 엔드포인트가 필요하신가요?", "contactP": "[YOUR EMAIL]로 연락하거나 [GITHUB REPO]에 이슈를 남겨 주세요", "goLearn": "학습 페이지로", "aboutTrace": "예시 요청 1건의 헤더. 줄무늬 막대는 리전별로 시뮬레이션한 지연입니다 (예시 값)."}, "ja": {"startLearning": "学習を始める", "aboutH1": "本物のインフラのように振る舞うモック API", "aboutSub": "ES.API.IO はひとつの問題から生まれました。一般的なモック API は常に速く完璧ですが、本番環境はそうではありません。だから、遅くなり、失敗し、遠くにあり、何をシミュレートしているかを正直に伝えるモックを作りました。", "learnInteractive": "インタラクティブに学ぶ", "principles": "4 つの原則", "p1": "毎回再現できる", "p2": "正直なシミュレーション", "p3": "30 秒で始められる", "p4": "安心して使えるメディア", "howH2": "すべてのリクエストはハンドラーの前にシミュレーション層を通過", "builtH2": "ES.API.IO を使う人", "aud1": "フロントエンド・モバイル", "aud2": "バックエンド・QA", "aud3": "DevOps・クラウド学習者", "aud4": "講師・クリエイター", "contactH2": "問題を見つけた、または新しいエンドポイントが欲しい？", "contactP": "[YOUR EMAIL] へ連絡するか、[GITHUB REPO] で issue を作成してください", "goLearn": "学習ページへ", "aboutTrace": "サンプルリクエスト 1 件のヘッダー。縞模様はリージョンに応じたシミュレーション遅延です(サンプル値)。"}, "id": {"startLearning": "Mulai belajar", "aboutH1": "Mock API yang berperilaku seperti infrastruktur sungguhan", "aboutSub": "ES.API.IO lahir dari satu masalah: mock API biasa selalu cepat dan sempurna, padahal production tidak pernah begitu. Karena itu kami membuat mock yang bisa lambat, gagal, berada jauh, dan jujur tentang apa yang disimulasikan.", "learnInteractive": "Belajar interaktif", "principles": "Empat prinsip", "p1": "Selalu dapat direproduksi", "p2": "Simulasi yang jujur", "p3": "Mulai dalam 30 detik", "p4": "Media yang benar-benar bisa dipakai", "howH2": "Setiap request melewati lapisan simulasi sebelum handler", "builtH2": "Siapa pengguna ES.API.IO", "aud1": "Frontend & mobile", "aud2": "Backend & QA", "aud3": "DevOps & pelajar cloud", "aud4": "Pengajar & kreator", "contactH2": "Menemukan masalah atau butuh endpoint baru?", "contactP": "Hubungi tim di [YOUR EMAIL] atau buka issue di [GITHUB REPO]", "goLearn": "Ke halaman Belajar", "aboutTrace": "Header dari satu request contoh. Bar bergaris adalah delay region simulasi (nilai contoh)."}, "es": {"startLearning": "Empezar a aprender", "aboutH1": "Una API mock que se comporta como infraestructura real", "aboutSub": "ES.API.IO nació de un problema: las API mock típicas siempre son rápidas y perfectas, pero producción nunca lo es. Por eso creamos mocks que pueden ser lentos, fallar, estar lejos y decir claramente qué simulan.", "learnInteractive": "Aprende de forma interactiva", "principles": "Cuatro principios", "p1": "Reproducible siempre", "p2": "Simulación honesta", "p3": "Empieza en 30 segundos", "p4": "Multimedia que de verdad puedes usar", "howH2": "Cada petición pasa por la capa de simulación antes del handler", "builtH2": "Quién usa ES.API.IO", "aud1": "Frontend y móvil", "aud2": "Backend y QA", "aud3": "DevOps y estudiantes de cloud", "aud4": "Docentes y creadores", "contactH2": "¿Encontraste un problema o necesitas un endpoint nuevo?", "contactP": "Escribe al equipo a [YOUR EMAIL] o abre un issue en [GITHUB REPO]", "goLearn": "Ir a Aprender", "aboutTrace": "Cabeceras de una petición de ejemplo. La barra rayada es el retraso de región simulado (valores de ejemplo)."}, "fr": {"startLearning": "Commencer", "aboutH1": "Une API mock qui se comporte comme une vraie infrastructure", "aboutSub": "ES.API.IO est né d'un constat : les API mock classiques sont toujours rapides et parfaites, alors que la production ne l'est jamais. Nous avons donc créé des mocks qui peuvent être lents, échouer, être lointains et dire clairement ce qu'ils simulent.", "learnInteractive": "Apprendre en interactif", "principles": "Quatre principes", "p1": "Reproductible à chaque fois", "p2": "Simulation transparente", "p3": "Démarrez en 30 secondes", "p4": "Des médias vraiment utilisables", "howH2": "Chaque requête traverse la couche de simulation avant le handler", "builtH2": "Qui utilise ES.API.IO", "aud1": "Frontend et mobile", "aud2": "Backend et QA", "aud3": "DevOps et apprenants cloud", "aud4": "Formateurs et créateurs", "contactH2": "Un problème ou besoin d'un nouvel endpoint ?", "contactP": "Contactez l'équipe à [YOUR EMAIL] ou ouvrez une issue sur [GITHUB REPO]", "goLearn": "Aller à Apprendre", "aboutTrace": "En-têtes d'une requête d'exemple. La barre hachurée est le délai de région simulé (valeurs d'exemple)."}};
+
+const LANGS = [['th', 'ไทย'], ['en', 'English'], ['zh', '中文'], ['ko', '한국어'], ['ja', '日本語'], ['id', 'Bahasa Indonesia'], ['es', 'Español'], ['fr', 'Français']];
+const THEMES = {
+  light: '--bg:#FAEDCD;--surface:#FEFAE0;--ink:#2B1F14;--ink2:#4A3626;--muted:#6B5440;--muted2:#5C4330;--line:#E6CFA4;--line2:#EBD7B0;--tint:#F3DFB8;--link:#8A5A2B;--link-hover:#5C3A1A;--panel:#2B1F14;--on-panel:#FAEDCD;--border-strong:#C9A97E;--track:#F1DDB6;--good:#4F6B3A;--bad:#7A2E1F;color-scheme:light;',
+  dark: '--bg:#17110B;--surface:#221910;--ink:#F6E7C8;--ink2:#E6CFA4;--muted:#C9B08A;--muted2:#D9BE90;--line:#3B2C1E;--line2:#33261A;--tint:#33261A;--link:#E3B585;--link-hover:#F3CFA5;--panel:#0D0906;--on-panel:#FAEDCD;--border-strong:#5C4632;--track:#33261A;--good:#B8D49A;--bad:#F0A08A;color-scheme:dark;'
+};
+const FONTS = { ja: "'Noto Sans JP', ", ko: "'Noto Sans KR', ", zh: "'Noto Sans SC', " };
+const detectLang = () => { try { const have = LANGS.map((l) => l[0]); for (const l of (navigator.languages || [navigator.language || ''])) { const p = String(l).toLowerCase().split('-')[0]; if (have.includes(p)) return p; } } catch (e) {} return 'en'; };
+const detectTheme = () => { try { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; } };
+const loadPref = (k, d) => { try { return window.localStorage.getItem(k) || d; } catch (e) { return d; } };
+const savePref = (k, v) => { try { window.localStorage.setItem(k, v); } catch (e) {} };
+const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+const prefsVals = (self) => {
+  const st = self.state || {};
+  const lang = st.uiLang || loadPref('esapi.lang', '') || detectLang();
+  const theme = st.uiTheme || loadPref('esapi.theme', '') || detectTheme();
+  const t = Object.assign({}, COMMON.th, PAGE.th, COMMON[lang] || {}, PAGE[lang] || {});
+  const font = (FONTS[lang] || '') + "'IBM Plex Sans', 'IBM Plex Sans Thai', 'Noto Sans SC', system-ui, sans-serif";
+  return {
+    t, lang,
+    isDark: theme === 'dark', isLight: theme !== 'dark', darkAria: theme === 'dark' ? 'true' : 'false',
+    themeTitle: theme === 'dark' ? t.toLight : t.toDark,
+    langOptions: LANGS.map(([v, label]) => ({ v, label })),
+    rootStyle: THEMES[theme === 'dark' ? 'dark' : 'light'] + 'min-height: 100vh; background: var(--bg); color: var(--ink); font-family: ' + font + '; font-size: 16px; line-height: 1.6; transition: background-color .3s, color .3s',
+    onLang: (ev) => { const v = ev.target.value; savePref('esapi.lang', v); self.setState({ uiLang: v }); },
+    toggleTheme: () => { const n = theme === 'dark' ? 'light' : 'dark'; savePref('esapi.theme', n); self.setState({ uiTheme: n }); }
+  };
+};
+class Component extends DCLogic {
+  renderVals() { const p = prefsVals(this); return Object.assign(p, this.renderPage(p.t)); }
+  renderPage(t) {
+ return {}; }
+}
+</script>
+</body>
+</html>

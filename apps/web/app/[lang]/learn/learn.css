@@ -1,0 +1,59 @@
+/*
+ * Motion used only by the Learn page's lesson player (design: Learn.dc.html
+ * <helmet>). The design calls these .track/.packet/.live/.step-in; they carry a
+ * `learn-` prefix here because route CSS ends up in the shared bundle, and a bare
+ * `.track` sits right next to the `track` colour token. The reduced-motion kill
+ * switch in globals.css stops all of them.
+ */
+@keyframes learn-flow {
+  to {
+    background-position: -40px 0;
+  }
+}
+@keyframes learn-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 163, 115, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(212, 163, 115, 0);
+  }
+}
+@keyframes learn-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes learn-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Dashed wire between the four diagram boxes, scrolling left to right. */
+.learn-track {
+  background-image: repeating-linear-gradient(90deg, #8a6a4e 0 10px, transparent 10px 20px);
+  background-size: 40px 2px;
+  animation: learn-flow 1s linear infinite;
+}
+/* The request "packet" bobs while it waits on a box. */
+.learn-packet {
+  animation: learn-bob 1.2s ease-in-out infinite;
+}
+/* The box the packet is on pulses. */
+.learn-live {
+  animation: learn-glow 1.6s ease-out infinite;
+}
+/* Step text and quiz feedback fade in each time they change (remounted by key). */
+.learn-step-in {
+  animation: learn-fade-up 0.45s ease-out;
+}

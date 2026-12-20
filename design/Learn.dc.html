@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Learn API and Back-end</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{text-wrap:balance}
+body{margin:0;background:#FAEDCD}
+a{color:var(--link)}a:hover{color:var(--link-hover)}
+pre{margin:0}
+@keyframes flow{to{background-position:-40px 0}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(212,163,115,.7)}50%{box-shadow:0 0 0 14px rgba(212,163,115,0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.track{background-image:repeating-linear-gradient(90deg,#8A6A4E 0 10px,transparent 10px 20px);background-size:40px 2px;animation:flow 1s linear infinite}
+.packet{animation:bob 1.2s ease-in-out infinite}
+.live{animation:glow 1.6s ease-out infinite}
+.step-in{animation:fadeUp .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}}
+@keyframes spinIn{from{opacity:0;transform:rotate(-90deg) scale(.6)}}
+@keyframes flowDash{to{stroke-dashoffset:-24}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(212,163,115,.55)}70%,100%{box-shadow:0 0 0 10px rgba(212,163,115,0)}}
+@keyframes blinkDot{50%{opacity:.25}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}.d4{animation-delay:.3s}.d5{animation-delay:.38s}
+.btn{transition:transform .18s ease,box-shadow .2s ease,filter .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(43,31,20,.18)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.nav-a{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;padding-bottom:2px;transition:background-size .25s ease,color .2s}
+.nav-a:hover,.nav-a[aria-current]{background-size:100% 2px}
+.icon-btn{transition:transform .2s ease,background-color .2s}
+.icon-btn:hover{transform:rotate(-12deg)}
+.icon-btn svg{animation:spinIn .35s ease-out}
+.row{transition:background-color .2s ease,padding-left .25s ease}
+.row:hover{background-color:var(--tint);padding-left:14px!important}
+.lift{transition:transform .2s ease,box-shadow .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(43,31,20,.14)}
+.pop{animation:popIn .35s ease-out backwards}
+.bar{transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) backwards}
+.flow path{stroke-dasharray:6 6;animation:flowDash 1s linear infinite}
+.ping{animation:ping 1.8s ease-out infinite}
+.dot{animation:blinkDot 1.4s ease-in-out infinite}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div lang="{{ lang }}" style="{{ rootStyle }}">
+
+<header style="border-bottom: 1px solid var(--line)">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px" aria-label="Main">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink)">
+<span style="width: 32px; height: 32px; border-radius: 8px; background: var(--panel); color: #D4A373; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 14px">{ }</span>
+<span style="font-weight: 800; font-size: 18px; letter-spacing: -0.02em">ES.API.IO</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="Main.dc.html" class="nav-a" style="color: var(--ink); text-decoration: none">{{ t.navHome }}</a>
+<a href="Docs.dc.html" class="nav-a" style="color: var(--ink); text-decoration: none">{{ t.navDocs }}</a>
+<a href="Learn.dc.html" class="nav-a" style="color: var(--link); text-decoration: none; font-weight: 700" aria-current="page">{{ t.navLearn }}</a>
+<a href="About.dc.html" class="nav-a" style="color: var(--ink); text-decoration: none">{{ t.navAbout }}</a>
+</div>
+<a href="Docs.dc.html" class="btn" style="padding: 10px 18px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 8px; background: var(--panel); color: var(--on-panel); text-decoration: none; font-weight: 600; font-size: 15px">{{ t.ctaDocs }}</a>
+<div style="display: flex; align-items: center; gap: 8px">
+<label style="position: relative; display: flex; align-items: center; color: var(--muted)">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ t.language }}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 11px; pointer-events: none"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg>
+<select value="{{ lang }}" onChange="{{ onLang }}" style="min-height: 40px; padding: 0 30px 0 34px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; appearance: none; -webkit-appearance: none">
+<sc-for list="{{ langOptions }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+</select>
+<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 11px; pointer-events: none"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</label>
+<button type="button" class="icon-btn" onClick="{{ toggleTheme }}" aria-label="{{ t.themeToggle }}" aria-pressed="{{ darkAria }}" title="{{ themeTitle }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+</button>
+</div>
+</nav>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 24px; display: flex; flex-direction: column; gap: 14px">
+<h1 class="rise d1" style="margin: 0; font-size: 52px; line-height: 1.08; letter-spacing: -0.02em; font-weight: 800">{{ t.learnH1 }}</h1>
+<p style="margin: 0; font-size: 18px; color: var(--muted); max-width: 720px">{{ t.learnSub }}</p>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 8px" role="tablist" aria-label="Lessons">
+<sc-for list="{{ lessonTabs }}" as="lt" hint-placeholder-count="5">
+<button type="button" role="tab" onClick="{{ lt.pick }}" style="transition: background-color .2s, color .2s, border-color .2s; {{ lt.style }}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; opacity: 0.75">{{ lt.num }}</span> {{ lt.label }}</button>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div style="flex: 1 1 380px; min-width: 0; padding: 28px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--link)">{{ stepLabel }}</span>
+<div style="display: flex; gap: 6px" aria-hidden="true">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><span style="transition: background-color .3s, width .3s; {{ d.style }}"></span></sc-for>
+</div>
+</div>
+<div class="step-in" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em; line-height: 1.25">{{ step.title }}</h2>
+<p style="margin: 0; color: var(--ink2)">{{ step.text }}</p>
+<pre style="padding: 14px 16px; border-radius: 6px; background: var(--panel); color: var(--on-panel); font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.65; white-space: pre-wrap">{{ step.code }}</pre>
+</div>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px">
+<button type="button" class="btn" onClick="{{ prev }}" style="min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer">{{ t.prev }}</button>
+<button type="button" class="btn" onClick="{{ next }}" style="min-height: 44px; padding: 0 18px; border-radius: 6px; border: 0; background: #D4A373; color: #2B1F14; font: inherit; font-weight: 700; cursor: pointer">{{ t.next }}</button>
+<button type="button" onClick="{{ togglePlay }}" aria-pressed="{{ playing }}" style="min-height: 44px; padding: 0 18px; border-radius: 6px; border: 0; background: var(--panel); color: var(--on-panel); font: inherit; font-weight: 600; cursor: pointer">{{ playLabel }}</button>
+</div>
+</div>
+
+<div style="flex: 1.4 1 520px; min-width: 0; padding: 28px; border-radius: 8px; background: var(--panel); color: var(--on-panel); display: flex; flex-direction: column; gap: 20px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-weight: 700">{{ lesson.title }}</span>
+<span style="{{ chipStyle }}">{{ step.chip }}</span>
+</div>
+<div style="position: relative; height: 230px" role="img" aria-label="{{ diagramLabel }}">
+<div class="track" style="position: absolute; left: 12.5%; right: 12.5%; top: 64px; height: 2px"></div>
+<div class="packet" style="{{ packetWrap }}">
+<div style="width: 22px; height: 22px; border-radius: 50%; background: #D4A373; border: 3px solid #FEFAE0; box-shadow: 0 0 18px rgba(212,163,115,.8)"></div>
+</div>
+<div style="position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 24px; text-align: center">
+<div class="{{ n.cls }}" style="{{ n.box }}">{{ n.icon }}</div>
+<span style="font-weight: 600; font-size: 14px">{{ n.label }}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C9B08A; padding: 0 6px">{{ n.sub }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="padding: 12px 14px; border-radius: 6px; background: #3A2A1C; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E6CFA4; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center">
+<span style="color: #D4A373; font-weight: 600">{{ t.tryIt }}</span><span style="overflow-wrap: anywhere">{{ lesson.tryIt }}</span>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 64px">
+<div style="padding: 28px; border-radius: 8px; border: 1.5px dashed #D4A373; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--link); letter-spacing: 0.06em">CHECKPOINT</p>
+<p style="margin: 0; font-size: 20px; font-weight: 700">{{ quiz.q }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px">
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="3">
+<button type="button" class="lift" onClick="{{ o.pick }}" style="transition: background-color .2s, border-color .2s; {{ o.style }}">{{ o.text }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+<p class="step-in" style="margin: 0; font-weight: 600; color: {{ feedbackColor }}">{{ feedback }}</p>
+</sc-if>
+</div>
+</section>
+
+<section style="background: var(--surface); border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 34px; letter-spacing: -0.02em; line-height: 1.2">{{ t.pathH2 }}</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div style="padding: 24px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 20px">{{ t.m1 }}</h3>
+<p style="margin: 0; color: var(--muted); font-size: 15px">method, status code, header, JSON, pagination และ error format</p>
+<a href="Docs.dc.html" style="margin-top: auto; font-weight: 600; font-size: 14px">{{ try1 }}</a>
+</div>
+<div style="padding: 24px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 20px">{{ t.m2 }}</h3>
+<p style="margin: 0; color: var(--muted); font-size: 15px">ออกแบบ schema, relation, cursor pagination และ partial errors</p>
+<a href="Docs.dc.html" style="margin-top: auto; font-weight: 600; font-size: 14px">{{ try2 }}</a>
+</div>
+<div style="padding: 24px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 20px">{{ t.m3 }}</h3>
+<p style="margin: 0; color: var(--muted); font-size: 15px">caching, load balancing, CDN และ latency ข้ามภูมิภาค</p>
+<a href="Docs.dc.html" style="margin-top: auto; font-weight: 600; font-size: 14px">{{ try3 }}</a>
+</div>
+<div style="padding: 24px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 20px">{{ t.m4 }}</h3>
+<p style="margin: 0; color: var(--muted); font-size: 15px">retry, timeout, circuit breaker, SSE และ WebSocket reconnect</p>
+<a href="Docs.dc.html" style="margin-top: auto; font-weight: 600; font-size: 14px">{{ try4 }}</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; font-size: 14px; color: var(--muted)">
+<span style="font-weight: 800; color: var(--ink)">ES.API.IO</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px"><a href="Main.dc.html">{{ t.navHome }}</a><a href="Docs.dc.html">{{ t.navDocs }}</a><a href="About.dc.html">{{ t.navAbout }}</a></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1950}}'>
+const LESSONS = [
+  { id: 'http', label: 'HTTP Request', title: 'เส้นทางของ 1 request',
+    nodes: [['C', 'Client', 'browser'], ['D', 'DNS', 'lookup'], ['S', 'Server', 'router'], ['DB', 'Database', 'query']],
+    tryIt: 'curl -i https://api.es-api.io/v1/users?limit=3',
+    steps: [
+      { at: 0, chip: 'BUILD', title: 'Client สร้าง request', text: 'ทุก request มี method, path, header และอาจมี body กำกับว่าต้องการอะไรจาก server', code: 'GET /v1/users?limit=3 HTTP/1.1\nHost: api.es-api.io\nAccept: application/json' },
+      { at: 1, chip: 'DNS', title: 'หาที่อยู่ของ server', text: 'ชื่อโดเมนถูกแปลงเป็น IP ผ่าน DNS ผลลัพธ์มักถูก cache ไว้ตาม TTL ของ record', code: 'api.es-api.io  →  A record (IP ของ edge)' },
+      { at: 2, chip: 'ROUTE', title: 'Server จับคู่ route', text: 'router ดู method และ path แล้วส่งต่อให้ handler ที่รับผิดชอบ พร้อมตรวจ input', code: 'GET /v1/users  →  listUsers(page, limit)' },
+      { at: 3, chip: 'QUERY', title: 'อ่านข้อมูลจาก database', text: 'handler ดึงข้อมูลตามเงื่อนไข ใส่ LIMIT เสมอเพื่อไม่ให้ดึงทั้งตาราง', code: 'SELECT id, name FROM users\nORDER BY id LIMIT 3 OFFSET 0;' },
+      { at: 0, chip: '200 OK', title: 'ส่ง response กลับ', text: 'server ตอบด้วย status code, header และ body เป็น JSON client ต้องเช็ก status ก่อนใช้ข้อมูล', code: 'HTTP/1.1 200 OK\nContent-Type: application/json\n\n{ "data": [ … ], "meta": { "page": 1 } }' }
+    ],
+    quiz: { q: 'ถ้า server หาข้อมูลไม่เจอ ควรตอบ status code อะไร', options: ['200 OK พร้อม body ว่าง', '404 Not Found', '500 Internal Server Error'], answer: 1, why: '404 บอก client ตรงๆ ว่า resource ไม่มีอยู่ ส่วน 500 หมายถึง server พังเอง' } },
+  { id: 'cache', label: 'Caching', title: 'Cache-aside กับ TTL',
+    nodes: [['C', 'Client', 'request'], ['$', 'Cache', 'ttl=60s'], ['S', 'Origin', 'compute'], ['DB', 'Database', 'source']],
+    tryIt: 'curl -i https://api.es-api.io/v1/infra/cache/demo?ttl=60',
+    steps: [
+      { at: 1, chip: 'MISS', title: 'ครั้งแรก: cache ว่าง', text: 'request แรกเจอ cache MISS จึงต้องวิ่งต่อไปถึง origin ซึ่งช้ากว่า', code: 'X-Mock-Cache: MISS' },
+      { at: 3, chip: 'FETCH', title: 'Origin ไปเอาข้อมูลจริง', text: 'origin คำนวณหรือ query database ส่วนนี้คือต้นทุนที่ cache ช่วยประหยัด', code: 'Server-Timing: origin;dur=290' },
+      { at: 1, chip: 'STORE', title: 'เก็บผลลง cache', text: 'ผลลัพธ์ถูกเก็บพร้อม TTL ระหว่างนี้ request อื่นจะได้ข้อมูลชุดเดียวกัน', code: 'SET cache:demo  ttl=60s' },
+      { at: 0, chip: 'HIT', title: 'ครั้งถัดไป: HIT', text: 'ภายใน TTL client ได้คำตอบจาก cache ทันที ไม่ต้องรบกวน origin เลย', code: 'X-Mock-Cache: HIT\nAge: 12' }
+    ],
+    quiz: { q: 'TTL ยาวมากมีข้อเสียอะไร', options: ['ข้อมูลอาจเก่า (stale) นานขึ้น', 'cache MISS บ่อยขึ้น', 'origin ทำงานหนักขึ้น'], answer: 0, why: 'TTL ยาวลดภาระ origin แต่ผู้ใช้อาจเห็นข้อมูลเก่า จึงต้องมี purge หรือ stale-while-revalidate' } },
+  { id: 'lb', label: 'Load Balancing', title: 'Round-robin และ failover',
+    nodes: [['C', 'Client', 'traffic'], ['LB', 'Load Balancer', 'round-robin'], ['A', 'node-a', 'healthy'], ['B', 'node-b', 'healthy']],
+    tryIt: 'curl -i "https://api.es-api.io/v1/infra/lb?algo=round-robin"',
+    steps: [
+      { at: 1, chip: 'ROUTE', title: 'LB รับ traffic ทั้งหมด', text: 'client ไม่รู้ว่ามี server กี่ตัว รู้แค่ที่อยู่ของ load balancer', code: 'GET /v1/infra/lb' },
+      { at: 2, chip: 'node-a', title: 'Request 1 ไป node-a', text: 'round-robin ส่ง request วนตามลำดับ ทุก node ได้งานเท่าๆ กัน', code: 'X-Mock-Backend: node-a' },
+      { at: 3, chip: 'node-b', title: 'Request 2 ไป node-b', text: 'request ถัดไปถูกส่งไป node ถัดไป ถ้า session ต้องติดเครื่องเดิมให้ใช้ ip-hash', code: 'X-Mock-Backend: node-b' },
+      { at: 2, chip: 'FAILOVER', title: 'node-b ล่ม: ส่งไป node-a', text: 'health check พบว่า node-b ไม่ตอบ LB จึงตัดออกจากวง traffic ทั้งหมดไป node-a', code: 'POST /v1/infra/lb/nodes/node-b/down\nX-Mock-Backend: node-a' }
+    ],
+    quiz: { q: 'อัลกอริทึมไหนเหมาะเมื่อแต่ละ request ใช้เวลาไม่เท่ากัน', options: ['round-robin', 'least-conn', 'random'], answer: 1, why: 'least-conn ส่งงานไป node ที่มี connection ค้างน้อยที่สุด จึงไม่ถมงานให้ node ที่ยังทำงานหนักอยู่' } },
+  { id: 'cdn', label: 'CDN & Latency', title: 'ทำไม edge ใกล้ผู้ใช้ถึงเร็ว',
+    nodes: [['U', 'User', 'Bangkok'], ['E', 'Edge', 'BKK1'], ['SH', 'Shield', 'SIN'], ['O', 'Origin', 'us-east-1']],
+    tryIt: 'curl -i "https://api.es-api.io/v1/infra/cdn/asset/logo.png?shield=on"',
+    steps: [
+      { at: 1, chip: 'EDGE', title: 'Request ถึง edge ที่ใกล้ที่สุด', text: 'GeoDNS ส่งผู้ใช้ไป PoP ที่ใกล้ ระยะทางสั้นทำให้รอบไป-กลับสั้นตาม', code: 'X-Mock-PoP: BKK1' },
+      { at: 2, chip: 'SHIELD', title: 'Edge MISS: ถาม shield ก่อน', text: 'origin shield รวม miss จากหลาย edge ไว้ที่จุดเดียว origin จึงโดนเรียกน้อยลง', code: 'X-Mock-Cache: MISS (edge)\nshield=on' },
+      { at: 3, chip: 'FAR', title: 'Shield MISS: ข้ามทวีปไป origin', text: 'รอบนี้ไกลที่สุดจึงช้าที่สุด เลยต้องพยายามให้ cache ทำงานที่ edge ให้มากที่สุด', code: 'GET /v1/infra/latency?from=ap-southeast-7&to=us-east-1' },
+      { at: 0, chip: 'CACHED', title: 'ครั้งถัดไปตอบจาก edge', text: 'ไฟล์ถูกเก็บที่ edge แล้ว ผู้ใช้คนถัดไปในเมืองเดียวกันได้คำตอบเร็วขึ้นมาก', code: 'X-Mock-Cache: HIT\nX-Mock-PoP: BKK1' }
+    ],
+    quiz: { q: 'origin shield ช่วยอะไร', options: ['ลดจำนวน request ที่ถึง origin', 'เข้ารหัส traffic', 'ทำให้ DNS เร็วขึ้น'], answer: 0, why: 'shield เป็นชั้น cache กลาง เมื่อหลาย edge MISS พร้อมกัน origin จะโดนเรียกแค่ครั้งเดียว' } },
+  { id: 'stream', label: 'Streaming', title: 'SSE และการ reconnect',
+    nodes: [['C', 'Client', 'EventSource'], ['E', 'Edge', 'keep-alive'], ['S', 'Stream', 'server'], ['Q', 'Events', 'source']],
+    tryIt: 'curl -N "https://api.es-api.io/v1/stream/sse?count=20&_drop=0.5"',
+    steps: [
+      { at: 2, chip: 'OPEN', title: 'เปิด connection ค้างไว้', text: 'SSE ใช้ HTTP ธรรมดาแต่ไม่ปิด connection server ส่ง event มาเรื่อยๆ ทางเดียว', code: 'GET /v1/stream/sse\nAccept: text/event-stream' },
+      { at: 0, chip: 'EVENT', title: 'Event ไหลมาที่ client', text: 'แต่ละ event มี id กำกับ client จำ id ล่าสุดไว้ใช้ตอนเชื่อมใหม่', code: 'id: 7\nevent: tick\ndata: {"n":7}' },
+      { at: 1, chip: 'DROP', title: 'Connection หลุดกลางทาง', text: 'เครือข่ายสะดุด connection ถูกตัด client ต้องรู้ตัวและรอก่อนต่อใหม่ (backoff)', code: '_drop=0.5  →  connection reset' },
+      { at: 2, chip: 'RESUME', title: 'ต่อใหม่จาก event ล่าสุด', text: 'client ส่ง Last-Event-ID server จึงส่งต่อจาก event ที่ 8 ไม่ซ้ำ ไม่หาย', code: 'Last-Event-ID: 7\n→ id: 8' }
+    ],
+    quiz: { q: 'ถ้าต้องส่งข้อมูลสองทางแบบ real-time ควรใช้อะไร', options: ['SSE', 'WebSocket', 'HTTP polling ทุก 1 นาที'], answer: 1, why: 'SSE ส่งได้ทางเดียวจาก server ส่วน WebSocket ส่งได้ทั้งสองทางบน connection เดียว' } }
+];
+const POS = [12.5, 37.5, 62.5, 87.5];
+const COMMON = {"th": {"navDocs": "Docs", "navHome": "หน้าแรก", "navLearn": "เรียนรู้", "navAbout": "เกี่ยวกับ", "navStatus": "สถานะ", "ctaDocs": "อ่าน API Docs", "language": "ภาษา", "themeToggle": "สลับโหมดมืด", "toLight": "เปลี่ยนเป็นโหมดสว่าง", "toDark": "เปลี่ยนเป็นโหมดมืด"}, "en": {"navDocs": "Docs", "navHome": "Home", "navLearn": "Learn", "navAbout": "About", "navStatus": "Status", "ctaDocs": "Read the docs", "language": "Language", "themeToggle": "Toggle dark mode", "toLight": "Switch to light mode", "toDark": "Switch to dark mode"}, "zh": {"navDocs": "文档", "navHome": "首页", "navLearn": "学习", "navAbout": "关于", "navStatus": "状态", "ctaDocs": "阅读文档", "language": "语言", "themeToggle": "切换深色模式", "toLight": "切换到浅色模式", "toDark": "切换到深色模式"}, "ko": {"navDocs": "문서", "navHome": "홈", "navLearn": "학습", "navAbout": "소개", "navStatus": "상태", "ctaDocs": "문서 읽기", "language": "언어", "themeToggle": "다크 모드 전환", "toLight": "라이트 모드로 전환", "toDark": "다크 모드로 전환"}, "ja": {"navDocs": "ドキュメント", "navHome": "ホーム", "navLearn": "学ぶ", "navAbout": "概要", "navStatus": "ステータス", "ctaDocs": "ドキュメントを読む", "language": "言語", "themeToggle": "ダークモード切り替え", "toLight": "ライトモードに切り替え", "toDark": "ダークモードに切り替え"}, "id": {"navDocs": "Dokumentasi", "navHome": "Beranda", "navLearn": "Belajar", "navAbout": "Tentang", "navStatus": "Status", "ctaDocs": "Baca dokumentasi", "language": "Bahasa", "themeToggle": "Ganti mode gelap", "toLight": "Ganti ke mode terang", "toDark": "Ganti ke mode gelap"}, "es": {"navDocs": "Documentación", "navHome": "Inicio", "navLearn": "Aprender", "navAbout": "Acerca de", "navStatus": "Estado", "ctaDocs": "Leer la documentación", "language": "Idioma", "themeToggle": "Cambiar modo oscuro", "toLight": "Cambiar a modo claro", "toDark": "Cambiar a modo oscuro"}, "fr": {"navDocs": "Documentation", "navHome": "Accueil", "navLearn": "Apprendre", "navAbout": "À propos", "navStatus": "Statut", "ctaDocs": "Lire la documentation", "language": "Langue", "themeToggle": "Basculer le mode sombre", "toLight": "Passer en mode clair", "toDark": "Passer en mode sombre"}};
+const PAGE = {"th": {"learnH1": "เรียน API และ Back-end แบบเห็นภาพ", "learnSub": "เลือกบทเรียน แล้วกดทีละขั้นหรือกดเล่นอัตโนมัติ ดู request วิ่งผ่านแต่ละชั้นของระบบ ทุกบทจบด้วยคำถามสั้นๆ และ endpoint ให้ลองยิงจริง", "stepOf": "ขั้น {a} / {b}", "prev": "← ย้อน", "next": "ถัดไป →", "play": "▶ เล่นอัตโนมัติ", "pause": "❚❚ หยุด", "tryIt": "ลองยิงจริง", "correct": "ถูกต้อง: ", "wrong": "ยังไม่ใช่: ", "pathH2": "เส้นทางจากพื้นฐานถึงระบบระดับโลก", "m1": "พื้นฐาน HTTP และ REST", "m2": "ข้อมูลและ GraphQL", "m3": "Scale ระบบ", "m4": "ความทนทานและ real-time", "tryWith": "ลองกับ {x} →"}, "en": {"learnH1": "Learn APIs and back-end visually", "learnSub": "Pick a lesson, then step through it or press autoplay to watch a request move through each layer. Every lesson ends with a short question and an endpoint to try for real.", "stepOf": "Step {a} / {b}", "prev": "← Back", "next": "Next →", "play": "▶ Autoplay", "pause": "❚❚ Pause", "tryIt": "Try it for real", "correct": "Correct: ", "wrong": "Not quite: ", "pathH2": "From the basics to global-scale systems", "m1": "HTTP & REST basics", "m2": "Data & GraphQL", "m3": "Scaling systems", "m4": "Resilience & real-time", "tryWith": "Try with {x} →"}, "zh": {"learnH1": "可视化学习 API 与后端", "learnSub": "选择一节课，逐步点击或自动播放，观看请求穿过系统的每一层。每节课最后都有一道小题和可真实调用的端点。", "stepOf": "步骤 {a} / {b}", "prev": "← 上一步", "next": "下一步 →", "play": "▶ 自动播放", "pause": "❚❚ 暂停", "tryIt": "实际调用", "correct": "正确：", "wrong": "还不对：", "pathH2": "从基础到全球级系统", "m1": "HTTP 与 REST 基础", "m2": "数据与 GraphQL", "m3": "系统扩展", "m4": "韧性与实时", "tryWith": "用 {x} 试试 →"}, "ko": {"learnH1": "API와 백엔드를 눈으로 배우기", "learnSub": "레슨을 고른 뒤 한 단계씩 넘기거나 자동 재생으로 요청이 각 계층을 지나는 모습을 보세요. 모든 레슨은 짧은 질문과 직접 호출해 볼 엔드포인트로 끝납니다.", "stepOf": "단계 {a} / {b}", "prev": "← 이전", "next": "다음 →", "play": "▶ 자동 재생", "pause": "❚❚ 일시정지", "tryIt": "직접 호출하기", "correct": "정답: ", "wrong": "아쉬워요: ", "pathH2": "기초부터 글로벌 규모 시스템까지", "m1": "HTTP와 REST 기초", "m2": "데이터와 GraphQL", "m3": "시스템 확장", "m4": "복원력과 실시간", "tryWith": "{x}로 해보기 →"}, "ja": {"learnH1": "API とバックエンドを目で見て学ぶ", "learnSub": "レッスンを選び、1 ステップずつ進めるか自動再生で、リクエストが各層を通る様子を見てください。各レッスンの最後に短い問題と実際に試せるエンドポイントがあります。", "stepOf": "ステップ {a} / {b}", "prev": "← 戻る", "next": "次へ →", "play": "▶ 自動再生", "pause": "❚❚ 一時停止", "tryIt": "実際に試す", "correct": "正解：", "wrong": "惜しい：", "pathH2": "基礎からグローバル規模のシステムまで", "m1": "HTTP と REST の基礎", "m2": "データと GraphQL", "m3": "システムのスケール", "m4": "耐障害性とリアルタイム", "tryWith": "{x} で試す →"}, "id": {"learnH1": "Belajar API dan back-end secara visual", "learnSub": "Pilih pelajaran, lalu jalankan per langkah atau putar otomatis untuk melihat request melewati setiap lapisan. Setiap pelajaran diakhiri pertanyaan singkat dan endpoint untuk dicoba langsung.", "stepOf": "Langkah {a} / {b}", "prev": "← Kembali", "next": "Lanjut →", "play": "▶ Putar otomatis", "pause": "❚❚ Jeda", "tryIt": "Coba langsung", "correct": "Benar: ", "wrong": "Belum tepat: ", "pathH2": "Dari dasar hingga sistem skala global", "m1": "Dasar HTTP & REST", "m2": "Data & GraphQL", "m3": "Menskalakan sistem", "m4": "Ketahanan & real-time", "tryWith": "Coba dengan {x} →"}, "es": {"learnH1": "Aprende APIs y back-end de forma visual", "learnSub": "Elige una lección y avanza paso a paso o en reproducción automática para ver cómo una petición recorre cada capa. Cada lección termina con una pregunta corta y un endpoint para probar de verdad.", "stepOf": "Paso {a} / {b}", "prev": "← Atrás", "next": "Siguiente →", "play": "▶ Reproducción automática", "pause": "❚❚ Pausa", "tryIt": "Pruébalo de verdad", "correct": "¡Correcto! ", "wrong": "Casi: ", "pathH2": "De lo básico a sistemas a escala global", "m1": "Fundamentos de HTTP y REST", "m2": "Datos y GraphQL", "m3": "Escalar sistemas", "m4": "Resiliencia y tiempo real", "tryWith": "Prueba con {x} →"}, "fr": {"learnH1": "Apprendre les API et le back-end en images", "learnSub": "Choisissez une leçon, avancez pas à pas ou en lecture automatique pour voir une requête traverser chaque couche. Chaque leçon se termine par une courte question et un endpoint à tester pour de vrai.", "stepOf": "Étape {a} / {b}", "prev": "← Retour", "next": "Suivant →", "play": "▶ Lecture auto", "pause": "❚❚ Pause", "tryIt": "Essayer pour de vrai", "correct": "Correct : ", "wrong": "Pas tout à fait : ", "pathH2": "Des bases aux systèmes à l'échelle mondiale", "m1": "Bases de HTTP et REST", "m2": "Données et GraphQL", "m3": "Passer à l'échelle", "m4": "Résilience et temps réel", "tryWith": "Essayer avec {x} →"}};
+
+const LANGS = [['th', 'ไทย'], ['en', 'English'], ['zh', '中文'], ['ko', '한국어'], ['ja', '日本語'], ['id', 'Bahasa Indonesia'], ['es', 'Español'], ['fr', 'Français']];
+const THEMES = {
+  light: '--bg:#FAEDCD;--surface:#FEFAE0;--ink:#2B1F14;--ink2:#4A3626;--muted:#6B5440;--muted2:#5C4330;--line:#E6CFA4;--line2:#EBD7B0;--tint:#F3DFB8;--link:#8A5A2B;--link-hover:#5C3A1A;--panel:#2B1F14;--on-panel:#FAEDCD;--border-strong:#C9A97E;--track:#F1DDB6;--good:#4F6B3A;--bad:#7A2E1F;color-scheme:light;',
+  dark: '--bg:#17110B;--surface:#221910;--ink:#F6E7C8;--ink2:#E6CFA4;--muted:#C9B08A;--muted2:#D9BE90;--line:#3B2C1E;--line2:#33261A;--tint:#33261A;--link:#E3B585;--link-hover:#F3CFA5;--panel:#0D0906;--on-panel:#FAEDCD;--border-strong:#5C4632;--track:#33261A;--good:#B8D49A;--bad:#F0A08A;color-scheme:dark;'
+};
+const FONTS = { ja: "'Noto Sans JP', ", ko: "'Noto Sans KR', ", zh: "'Noto Sans SC', " };
+const detectLang = () => { try { const have = LANGS.map((l) => l[0]); for (const l of (navigator.languages || [navigator.language || ''])) { const p = String(l).toLowerCase().split('-')[0]; if (have.includes(p)) return p; } } catch (e) {} return 'en'; };
+const detectTheme = () => { try { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; } };
+const loadPref = (k, d) => { try { return window.localStorage.getItem(k) || d; } catch (e) { return d; } };
+const savePref = (k, v) => { try { window.localStorage.setItem(k, v); } catch (e) {} };
+const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+const prefsVals = (self) => {
+  const st = self.state || {};
+  const lang = st.uiLang || loadPref('esapi.lang', '') || detectLang();
+  const theme = st.uiTheme || loadPref('esapi.theme', '') || detectTheme();
+  const t = Object.assign({}, COMMON.th, PAGE.th, COMMON[lang] || {}, PAGE[lang] || {});
+  const font = (FONTS[lang] || '') + "'IBM Plex Sans', 'IBM Plex Sans Thai', 'Noto Sans SC', system-ui, sans-serif";
+  return {
+    t, lang,
+    isDark: theme === 'dark', isLight: theme !== 'dark', darkAria: theme === 'dark' ? 'true' : 'false',
+    themeTitle: theme === 'dark' ? t.toLight : t.toDark,
+    langOptions: LANGS.map(([v, label]) => ({ v, label })),
+    rootStyle: THEMES[theme === 'dark' ? 'dark' : 'light'] + 'min-height: 100vh; background: var(--bg); color: var(--ink); font-family: ' + font + '; font-size: 16px; line-height: 1.6; transition: background-color .3s, color .3s',
+    onLang: (ev) => { const v = ev.target.value; savePref('esapi.lang', v); self.setState({ uiLang: v }); },
+    toggleTheme: () => { const n = theme === 'dark' ? 'light' : 'dark'; savePref('esapi.theme', n); self.setState({ uiTheme: n }); }
+  };
+};
+class Component extends DCLogic {
+  renderVals() { const p = prefsVals(this); return Object.assign(p, this.renderPage(p.t)); }
+  constructor(p) { super(p); this.state = { lesson: 0, step: 0, playing: false, answer: null }; }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (!this.state.playing) return;
+      const L = LESSONS[this.state.lesson];
+      this.setState({ step: (this.state.step + 1) % L.steps.length });
+    }, 2400);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderPage(t) {
+
+    const s = this.state, L = LESSONS[s.lesson], st = L.steps[s.step];
+    const lessonTabs = LESSONS.map((l, i) => ({
+      num: '0' + (i + 1), label: l.label,
+      pick: () => this.setState({ lesson: i, step: 0, answer: null }),
+      style: 'min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; ' + (i === s.lesson ? 'background: var(--panel); color: var(--on-panel); border: 1.5px solid var(--ink)' : 'background: transparent; color: var(--ink); border: 1.5px solid #D4A373')
+    }));
+    const dots = L.steps.map((_, i) => ({ style: 'height: 8px; border-radius: 4px; transition: all .3s; width: ' + (i === s.step ? '22px' : '8px') + '; background: ' + (i <= s.step ? '#D4A373' : 'var(--line)') }));
+    const nodes = L.nodes.map(([icon, label, sub], i) => ({
+      icon, label, sub, cls: i === st.at ? 'live' : '',
+      box: 'width: 80px; height: 80px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: IBM Plex Mono, monospace; font-weight: 600; font-size: 18px; transition: all .4s; ' + (i === st.at ? 'background: #D4A373; color: #2B1F14; border: 2px solid #FEFAE0; transform: scale(1.08)' : 'background: #3A2A1C; color: #E6CFA4; border: 1px solid #5A4330')
+    }));
+    const q = L.quiz, answered = s.answer !== null;
+    const options = q.options.map((text, i) => {
+      let look = 'background: var(--surface); color: var(--ink); border: 1.5px solid var(--line)';
+      if (answered && i === q.answer) look = 'background: #4F6B3A; color: #FEFAE0; border: 1.5px solid #4F6B3A';
+      else if (answered && i === s.answer) look = 'background: #FAEDCD; color: #7A2E1F; border: 1.5px solid #B5523B';
+      return { text, pick: () => this.setState({ answer: i }), style: 'min-height: 48px; padding: 10px 16px; border-radius: 8px; cursor: pointer; text-align: left; font-family: inherit; font-size: 15px; font-weight: 600; transition: all .25s; ' + look };
+    });
+    const correct = s.answer === q.answer;
+    return {
+      lessonTabs, dots, nodes, options, lesson: L, step: st, quiz: q, answered,
+      stepLabel: fmt(t.stepOf, { a: s.step + 1, b: L.steps.length }), try1: fmt(t.tryWith, { x: '/users' }), try2: fmt(t.tryWith, { x: '/graphql' }), try3: fmt(t.tryWith, { x: '/infra' }), try4: fmt(t.tryWith, { x: '/stream' }),
+      diagramLabel: L.title + ': ' + st.title,
+      packetWrap: 'position: absolute; top: 53px; z-index: 1; transition: left .7s cubic-bezier(.65,0,.35,1); left: calc(' + POS[st.at] + '% - 11px)',
+      chipStyle: 'padding: 4px 12px; border-radius: 999px; font-family: IBM Plex Mono, monospace; font-size: 12px; font-weight: 600; background: ' + (st.chip === 'MISS' || st.chip === 'DROP' ? '#B5523B; color: #FEFAE0' : '#D4A373; color: #2B1F14'),
+      prev: () => this.setState({ step: Math.max(0, s.step - 1), playing: false }),
+      next: () => this.setState({ step: (s.step + 1) % L.steps.length, playing: false }),
+      togglePlay: () => this.setState({ playing: !s.playing }),
+      playing: s.playing ? 'true' : 'false',
+      playLabel: s.playing ? t.pause : t.play,
+      feedback: (correct ? t.correct : t.wrong) + q.why,
+      feedbackColor: correct ? 'var(--good)' : 'var(--bad)'
+    };
+  }
+}
+</script>
+</body>
+</html>

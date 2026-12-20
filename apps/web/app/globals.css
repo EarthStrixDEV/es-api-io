@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens, copied 1:1 from the design's THEMES table (design/*.dc.html).
+ * Every page in the design reads these same variables, so light/dark is just a
+ * swap of this one set: `.dark` on <html> (set by ThemeToggle + the inline
+ * script in layout.tsx) selects the dark values.
+ */
+:root {
+  --bg: #faedcd;
+  --surface: #fefae0;
+  --ink: #2b1f14;
+  --ink2: #4a3626;
+  --muted: #6b5440;
+  --muted2: #5c4330;
+  --line: #e6cfa4;
+  --line2: #ebd7b0;
+  --tint: #f3dfb8;
+  --link: #8a5a2b;
+  --link-hover: #5c3a1a;
+  --panel: #2b1f14;
+  --on-panel: #faedcd;
+  --border-strong: #c9a97e;
+  --track: #f1ddb6;
+  --good: #4f6b3a;
+  --bad: #7a2e1f;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #17110b;
+  --surface: #221910;
+  --ink: #f6e7c8;
+  --ink2: #e6cfa4;
+  --muted: #c9b08a;
+  --muted2: #d9be90;
+  --line: #3b2c1e;
+  --line2: #33261a;
+  --tint: #33261a;
+  --link: #e3b585;
+  --link-hover: #f3cfa5;
+  --panel: #0d0906;
+  --on-panel: #faedcd;
+  --border-strong: #5c4632;
+  --track: #33261a;
+  --good: #b8d49a;
+  --bad: #f0a08a;
+  color-scheme: dark;
+}
+
+/*
+ * Expose the tokens to Tailwind so markup uses `bg-surface`, `text-muted`,
+ * `border-line` instead of raw hex. The fixed colours (accent, panel greens and
+ * creams) are the same in both themes in the design, so they are plain values.
+ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-muted: var(--muted);
+  --color-muted2: var(--muted2);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-tint: var(--tint);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+  --color-border-strong: var(--border-strong);
+  --color-track: var(--track);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+
+  /* Theme-independent colours used on the dark code panels. */
+  --color-accent: #d4a373;
+  --color-accent-ink: #2b1f14;
+  --color-panel-2: #3a2a1c;
+  --color-panel-line: #4a3626;
+  --color-panel-border: #5a4330;
+  --color-panel-dash: #8a6a4e;
+  --color-panel-muted: #c9b08a;
+  --color-panel-soft: #e6cfa4;
+  --color-olive: #4f6b3a;
+  --color-cream: #fefae0;
+  --color-leaf: #b8d49a;
+
+  /* Fonts come from next/font in app/fonts.ts (self-hosted at build time);
+     the sans stack depends on the page language, see --font-stack below. */
+  --font-sans: var(--font-stack);
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/*
+ * Per-language sans stack (design FONTS): Plex Sans for Latin with Plex Sans
+ * Thai behind it, and on Chinese / Japanese / Korean pages the matching Noto
+ * Sans in front. Other pages leave the CJK families out, so a stray CJK glyph
+ * (the language menu's 中文 / 日本語 / 한국어) uses the system font instead of
+ * downloading Noto slices on every page.
+ */
+html {
+  --font-stack: var(--font-plex-sans), var(--font-plex-thai), system-ui, sans-serif;
+}
+html:lang(zh) {
+  --font-stack: var(--font-noto-sc), var(--font-plex-sans), var(--font-plex-thai), system-ui, sans-serif;
+}
+html:lang(ja) {
+  --font-stack: var(--font-noto-jp), var(--font-plex-sans), var(--font-plex-thai), system-ui, sans-serif;
+}
+html:lang(ko) {
+  --font-stack: var(--font-noto-kr), var(--font-plex-sans), var(--font-plex-thai), system-ui, sans-serif;
+}
+
+/*
+ * Inside @layer so Tailwind utilities (which live in @layer utilities) still
+ * win over these: an unlayered `a { color }` would beat `text-ink` on a link.
+ */
+@layer base {
+/* ---------- Page basics (design <helmet> styles) ---------- */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+/* Tailwind preflight resets heading weight; the design relies on the browser
+   default (bold) for h2/h3, so restore it. h1s set their own 800. */
+h2,
+h3 {
+  font-weight: 700;
+}
+a {
+  color: var(--link);
+}
+a:hover {
+  color: var(--link-hover);
+}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+}
+
+/* ---------- Motion (named exactly as in the design) ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes spinIn {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+}
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+/* Not named `ping`: Tailwind v4 ships its own @keyframes ping (scale + fade
+   out, for animate-ping), which would override this ring and hide the box. */
+@keyframes pingRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 163, 115, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(212, 163, 115, 0);
+  }
+}
+@keyframes blinkDot {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@layer components {
+/* Entrance: the element's own style is its finished look; `rise` only sets the start. */
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.d1 { animation-delay: 0.06s; }
+.d2 { animation-delay: 0.14s; }
+.d3 { animation-delay: 0.22s; }
+.d4 { animation-delay: 0.3s; }
+.d5 { animation-delay: 0.38s; }
+
+/* Buttons lift on hover and press down on click. */
+.btn {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(43, 31, 20, 0.18);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+/* Nav link underline grows from the left; stays drawn on the current page. */
+.nav-a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 2px;
+  padding-bottom: 2px;
+  transition:
+    background-size 0.25s ease,
+    color 0.2s;
+}
+.nav-a:hover,
+.nav-a[aria-current] {
+  background-size: 100% 2px;
+}
+
+.icon-btn {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s;
+}
+.icon-btn:hover {
+  transform: rotate(-12deg);
+}
+.icon-btn svg {
+  animation: spinIn 0.35s ease-out;
+}
+
+/* List rows tint and nudge right on hover. */
+.row {
+  transition:
+    background-color 0.2s ease,
+    padding-left 0.25s ease;
+}
+.row:hover {
+  background-color: var(--tint);
+  padding-left: 14px !important;
+}
+
+.lift {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(43, 31, 20, 0.14);
+}
+
+.pop {
+  animation: popIn 0.35s ease-out backwards;
+}
+.bar {
+  transform-origin: left center;
+  animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.flow path {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1s linear infinite;
+}
+.ping {
+  animation: pingRing 1.8s ease-out infinite;
+}
+.dot {
+  animation: blinkDot 1.4s ease-in-out infinite;
+}
+}
+
+/* Reduce Motion: every animation and transition stops, as in the design. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  // ES.API.IO website: the Next.js static export (out/) served by Workers Static Assets.
+  // No Worker script, so requests to these files are free and not counted against the
+  // 100,000/day Workers quota (spec: separate Worker from the API so each deploys alone).
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "esapi-web",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./out",
+    // next.config.ts uses trailingSlash: true, so /docs → /docs/ → docs/index.html.
+    "html_handling": "force-trailing-slash",
+    // Unknown paths get Next's own 404 page with a real 404 status.
+    "not_found_handling": "404-page"
+  }
+}

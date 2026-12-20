@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ES.API.IO Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{text-wrap:balance}
+body{margin:0;background:#FAEDCD}
+a{color:var(--link)}a:hover{color:var(--link-hover)}
+pre{margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}}
+@keyframes spinIn{from{opacity:0;transform:rotate(-90deg) scale(.6)}}
+@keyframes flowDash{to{stroke-dashoffset:-24}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(212,163,115,.55)}70%,100%{box-shadow:0 0 0 10px rgba(212,163,115,0)}}
+@keyframes blinkDot{50%{opacity:.25}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}.d4{animation-delay:.3s}.d5{animation-delay:.38s}
+.btn{transition:transform .18s ease,box-shadow .2s ease,filter .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(43,31,20,.18)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.nav-a{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;padding-bottom:2px;transition:background-size .25s ease,color .2s}
+.nav-a:hover,.nav-a[aria-current]{background-size:100% 2px}
+.icon-btn{transition:transform .2s ease,background-color .2s}
+.icon-btn:hover{transform:rotate(-12deg)}
+.icon-btn svg{animation:spinIn .35s ease-out}
+.row{transition:background-color .2s ease,padding-left .25s ease}
+.row:hover{background-color:var(--tint);padding-left:14px!important}
+.lift{transition:transform .2s ease,box-shadow .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(43,31,20,.14)}
+.pop{animation:popIn .35s ease-out backwards}
+.bar{transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) backwards}
+.lat>div:nth-child(1) .bar{animation-delay:0.05s}.lat>div:nth-child(2) .bar{animation-delay:0.10s}.lat>div:nth-child(3) .bar{animation-delay:0.15s}.lat>div:nth-child(4) .bar{animation-delay:0.20s}.lat>div:nth-child(5) .bar{animation-delay:0.25s}.lat>div:nth-child(6) .bar{animation-delay:0.30s}.lat>div:nth-child(7) .bar{animation-delay:0.35s}.lat>div:nth-child(8) .bar{animation-delay:0.40s}.lat>div:nth-child(9) .bar{animation-delay:0.45s}
+.flow path{stroke-dasharray:6 6;animation:flowDash 1s linear infinite}
+.ping{animation:ping 1.8s ease-out infinite}
+.dot{animation:blinkDot 1.4s ease-in-out infinite}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div lang="{{ lang }}" style="{{ rootStyle }}">
+
+<header style="border-bottom: 1px solid var(--line); background: var(--bg)">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px" aria-label="Main">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink)">
+<span style="width: 32px; height: 32px; border-radius: 8px; background: var(--panel); color: #D4A373; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 14px">{ }</span>
+<span style="font-weight: 800; font-size: 18px; letter-spacing: -0.02em">ES.API.IO</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="Main.dc.html" class="nav-a" style="color: var(--link); text-decoration: none; font-weight: 700" aria-current="page">{{ t.navHome }}</a>
+<a href="Docs.dc.html" class="nav-a" style="color: var(--ink); text-decoration: none">{{ t.navDocs }}</a>
+<a href="Learn.dc.html" class="nav-a" style="color: var(--ink); text-decoration: none">{{ t.navLearn }}</a>
+<a href="About.dc.html" class="nav-a" style="color: var(--ink); text-decoration: none">{{ t.navAbout }}</a>
+</div>
+<a href="Docs.dc.html" class="btn" style="padding: 10px 18px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 8px; background: var(--panel); color: var(--on-panel); text-decoration: none; font-weight: 600; font-size: 15px">{{ t.ctaDocs }}</a>
+<div style="display: flex; align-items: center; gap: 8px">
+<label style="position: relative; display: flex; align-items: center; color: var(--muted)">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ t.language }}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 11px; pointer-events: none"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg>
+<select value="{{ lang }}" onChange="{{ onLang }}" style="min-height: 40px; padding: 0 30px 0 34px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; appearance: none; -webkit-appearance: none">
+<sc-for list="{{ langOptions }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+</select>
+<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 11px; pointer-events: none"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</label>
+<button type="button" class="icon-btn" onClick="{{ toggleTheme }}" aria-label="{{ t.themeToggle }}" aria-pressed="{{ darkAria }}" title="{{ themeTitle }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+</button>
+</div>
+</nav>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div class="rise d1" style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted)">https://api.es-api.io/v1</div>
+<h1 class="rise d2" style="margin: 0; font-size: 52px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 800">{{ t.heroH1 }}</h1>
+<p class="rise d3" style="margin: 0; font-size: 19px; color: var(--muted); max-width: 520px">{{ t.heroSub }}</p>
+<div class="rise d4" style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Docs.dc.html" class="btn" style="padding: 14px 24px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 6px; background: #D4A373; color: #2B1F14; text-decoration: none; font-weight: 700">{{ t.btnStartDocs }}</a>
+<a href="DocsCategory.dc.html" class="btn" style="padding: 14px 24px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 6px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 600">{{ t.btnPlayground }}</a>
+</div>
+</div>
+
+<div class="rise d4" style="flex: 1 1 480px; min-width: 0; background: var(--panel); border-radius: 8px; overflow: hidden; color: var(--on-panel); font-family: 'IBM Plex Mono', monospace; font-size: 14px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #4A3626">
+<span style="padding: 3px 8px; border-radius: 6px; background: #4F6B3A; color: #FEFAE0; font-weight: 600; font-size: 12px">GET</span>
+<span style="flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--on-panel)">/v1/users?limit=3&amp;_region=ap-southeast-7</span>
+<button type="button" class="btn" onClick="{{ run }}" style="min-height: 36px; padding: 6px 16px; border: 0; border-radius: 8px; background: #D4A373; color: #2B1F14; font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer">{{ runLabel }}</button>
+</div>
+<sc-if value="{{ ran }}" hint-placeholder-val="{{ true }}">
+<div class="pop" style="display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px; background: #3A2A1C; font-size: 12px; color: #E6CFA4">
+<span style="color: #B8D49A; display: inline-flex; align-items: center; gap: 6px"><span class="dot" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #B8D49A"></span>200 OK</span><span>42 ms</span><span>X-Mock-Cache: HIT</span><span>PoP: BKK1</span><span>node-b</span>
+</div>
+<pre class="pop d2" style="padding: 16px; font-family: inherit; font-size: 13px; line-height: 1.6; color: var(--on-panel); white-space: pre; overflow-x: auto">{{ responseJson }}</pre>
+</sc-if>
+<sc-if value="{{ idle }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 56px 16px; text-align: center; color: #C9B08A; font-family: inherit">{{ t.runIdle }}</div>
+</sc-if>
+</div>
+</section>
+
+<section id="types" style="border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.02em; line-height: 1.2">{{ t.typesH2 }}</h2>
+</div>
+<div style="border-top: 1px solid var(--line)">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="6">
+<a href="Docs.dc.html" class="row" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; padding: 18px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+<span style="flex: 0 0 140px; font-weight: 600; font-size: 18px">{{ t.name }}</span>
+<span style="flex: 1 1 320px; color: var(--muted); font-size: 15px">{{ t.desc }}</span>
+<code style="flex: 1 1 260px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--link); overflow-wrap: anywhere">{{ t.path }}</code>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.02em; line-height: 1.2">{{ t.latH2 }}</h2>
+<p style="margin: 0; color: var(--muted)">{{ t.latP }}</p>
+<div style="padding: 14px 16px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 13px; overflow-x: auto; white-space: nowrap">GET /v1/infra/latency?from=ap-southeast-7&amp;to=us-east-1</div>
+<p style="margin: 0; font-size: 13px; color: var(--muted)">{{ t.latNote }}</p>
+</div>
+<div class="lat" style="flex: 1 1 520px; min-width: 0; padding: 24px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ regions }}" as="r" hint-placeholder-count="9">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 14px">
+<span style="width: 150px; flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 13px">{{ r.code }}</span>
+<span style="width: 92px; flex: none; color: var(--muted)">{{ r.city }}</span>
+<div style="flex: 1 1 auto; height: 10px; border-radius: 5px; background: var(--track)">
+<div class="bar" style="{{ r.bar }}"></div>
+</div>
+<span style="width: 64px; flex: none; text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600">{{ r.ms }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="playground" style="background: var(--panel); color: var(--on-panel)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.02em; line-height: 1.2">{{ t.pgH2 }}</h2>
+<p style="margin: 0; color: #E6CFA4">{{ t.pgP }}</p>
+</div>
+<a href="DocsCategory.dc.html" class="btn" style="padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 6px; background: #D4A373; color: #2B1F14; text-decoration: none; font-weight: 700">{{ t.pgBtn }}</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<div style="flex: 1 1 160px; padding: 20px; border-radius: 8px; border: 1px solid #5A4330; display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 700">Client</span>
+<span style="font-size: 13px; color: #E6CFA4; font-family: 'IBM Plex Mono', monospace">_region=ap-southeast-7</span>
+</div>
+<svg class="flow" width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#D4A373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="ping" style="flex: 1 1 160px; padding: 20px; border-radius: 8px; border: 2px solid #D4A373; background: #3A2A1C; display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 700">CDN Edge · BKK1</span>
+<span style="align-self: flex-start; font-size: 12px; font-family: 'IBM Plex Mono', monospace; padding: 2px 8px; border-radius: 6px; background: #4F6B3A; color: #FEFAE0">HIT · Age 12s</span>
+</div>
+<svg class="flow" width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#D4A373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="flex: 1 1 160px; padding: 20px; border-radius: 8px; border: 1px solid #5A4330; display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 700">Load Balancer</span>
+<span style="font-size: 13px; color: #E6CFA4; font-family: 'IBM Plex Mono', monospace">algo=round-robin</span>
+</div>
+<svg class="flow" width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#D4A373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+<div style="padding: 10px 14px; border-radius: 6px; border: 1px solid #5A4330">node-a · healthy</div>
+<div class="ping" style="padding: 10px 14px; border-radius: 6px; border: 2px solid #D4A373">node-b · serving</div>
+<div style="padding: 10px 14px; border-radius: 6px; border: 1px dashed #8A6A4E; color: #C9B08A">node-c · down</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.02em; line-height: 1.2">{{ t.qsH2 }}</h2>
+<p style="margin: 0; color: var(--muted)">{{ t.qsP }}</p>
+<a href="Docs.dc.html" style="font-weight: 600">{{ t.qsLink }}</a>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; border-radius: 8px; overflow: hidden; background: var(--panel)">
+<div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border-bottom: 1px solid #4A3626" role="tablist" aria-label="Code language">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="4">
+<button type="button" role="tab" onClick="{{ tab.pick }}" style="transition: background-color .2s, color .2s; {{ tab.style }}">{{ tab.label }}</button>
+</sc-for>
+</div>
+<pre style="padding: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.7; color: var(--on-panel); white-space: pre; overflow-x: auto">{{ snippet }}</pre>
+</div>
+</section>
+
+<footer id="footer" style="border-top: 1px solid var(--line); background: var(--surface)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted)">
+<span style="font-weight: 800; color: var(--ink)">ES.API.IO</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="Docs.dc.html">{{ t.navDocs }}</a><a href="Learn.dc.html">{{ t.navLearn }}</a><a href="About.dc.html">{{ t.navAbout }}</a>
+</div>
+<span>{{ t.footerNote }}</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+const COMMON = {"th": {"navDocs": "Docs", "navHome": "หน้าแรก", "navLearn": "เรียนรู้", "navAbout": "เกี่ยวกับ", "navStatus": "สถานะ", "ctaDocs": "อ่าน API Docs", "language": "ภาษา", "themeToggle": "สลับโหมดมืด", "toLight": "เปลี่ยนเป็นโหมดสว่าง", "toDark": "เปลี่ยนเป็นโหมดมืด"}, "en": {"navDocs": "Docs", "navHome": "Home", "navLearn": "Learn", "navAbout": "About", "navStatus": "Status", "ctaDocs": "Read the docs", "language": "Language", "themeToggle": "Toggle dark mode", "toLight": "Switch to light mode", "toDark": "Switch to dark mode"}, "zh": {"navDocs": "文档", "navHome": "首页", "navLearn": "学习", "navAbout": "关于", "navStatus": "状态", "ctaDocs": "阅读文档", "language": "语言", "themeToggle": "切换深色模式", "toLight": "切换到浅色模式", "toDark": "切换到深色模式"}, "ko": {"navDocs": "문서", "navHome": "홈", "navLearn": "학습", "navAbout": "소개", "navStatus": "상태", "ctaDocs": "문서 읽기", "language": "언어", "themeToggle": "다크 모드 전환", "toLight": "라이트 모드로 전환", "toDark": "다크 모드로 전환"}, "ja": {"navDocs": "ドキュメント", "navHome": "ホーム", "navLearn": "学ぶ", "navAbout": "概要", "navStatus": "ステータス", "ctaDocs": "ドキュメントを読む", "language": "言語", "themeToggle": "ダークモード切り替え", "toLight": "ライトモードに切り替え", "toDark": "ダークモードに切り替え"}, "id": {"navDocs": "Dokumentasi", "navHome": "Beranda", "navLearn": "Belajar", "navAbout": "Tentang", "navStatus": "Status", "ctaDocs": "Baca dokumentasi", "language": "Bahasa", "themeToggle": "Ganti mode gelap", "toLight": "Ganti ke mode terang", "toDark": "Ganti ke mode gelap"}, "es": {"navDocs": "Documentación", "navHome": "Inicio", "navLearn": "Aprender", "navAbout": "Acerca de", "navStatus": "Estado", "ctaDocs": "Leer la documentación", "language": "Idioma", "themeToggle": "Cambiar modo oscuro", "toLight": "Cambiar a modo claro", "toDark": "Cambiar a modo oscuro"}, "fr": {"navDocs": "Documentation", "navHome": "Accueil", "navLearn": "Apprendre", "navAbout": "À propos", "navStatus": "Statut", "ctaDocs": "Lire la documentation", "language": "Langue", "themeToggle": "Basculer le mode sombre", "toLight": "Passer en mode clair", "toDark": "Passer en mode sombre"}};
+const PAGE = {"th": {"heroSub": "Mock API สาธารณะสำหรับเทส REST และ GraphQL ทั้ง JSON รูปภาพ วิดีโอ เสียง และ Streaming พร้อมจำลอง Cache, Load Balancer, CDN และ latency ข้ามภูมิภาค ไม่ต้องสมัคร ยิงได้ทันที", "btnStartDocs": "เริ่มอ่าน Docs", "btnPlayground": "ลองจำลอง Infra", "runIdle": "กด Run เพื่อยิง request จริงไปที่ edge", "typesH2": "ข้อมูล 6 รูปแบบ ใช้พารามิเตอร์ชุดเดียวกัน", "typeJSON": "ข้อมูลปลอมแบบมีความสัมพันธ์ CRUD จำลอง pagination และ schema generator", "typeImage": "placeholder ทุกขนาด ภาพถ่าย CC0 ตาม seed ภาพ progressive และภาพเสีย", "typeVideo": "MP4 พร้อม Range 206, HLS หลาย bitrate และ MPEG-DASH", "typeAudio": "สร้างเสียง tone ตามความถี่ ไฟล์ mp3 ogg wav flac และ HLS", "typeStream": "SSE, NDJSON, chunked, WebSocket และ token stream แบบ AI chat", "typeGql": "User, Post, Product, Order พร้อม subscription และ partial errors", "latH2": "เห็น latency ข้ามภูมิภาคก่อนขึ้น production", "latP": "เลือก region ต้นทาง แล้วระบบจะใส่ delay ตามระยะทางจริงให้ทุก request ค่าใน Server-Timing แยก delay จำลองออกจาก latency จริงของ edge", "latNote": "ตัวเลขในรายการเป็นค่าจำลองตัวอย่าง จาก Bangkok (ap-southeast-7)", "pgH2": "ดู request วิ่งผ่าน CDN, Load Balancer และ node", "pgP": "สลับ TTL, algorithm ของ LB, ปิด node หรือปิดทั้ง region แล้วดูผลใน header ทันที", "pgBtn": "ลองจำลอง Infra", "qsH2": "ไม่ต้องสมัคร ก๊อปไปยิงได้เลย", "qsP": "ทุก endpoint รับ _delay, _error, _region, _seed ทั้งแบบ query และ header X-Mock-*", "qsLink": "ดู control parameters ทั้งหมด →", "ratePolicy": "นโยบาย rate limit", "footerNote": "สื่อทั้งหมดเป็น CC0 หรือสร้างเอง", "heroH1": "API ปลอมที่ช้าได้ พังได้ และอยู่ไกลได้"}, "en": {"heroSub": "A public mock API for testing REST and GraphQL with JSON, images, video, audio and streaming, plus simulated caching, load balancers, CDN and cross-region latency. No sign-up, call it right away.", "btnStartDocs": "Start with the docs", "btnPlayground": "Try infra simulation", "runIdle": "Press Run to send a real request to the edge", "typesH2": "Six data types, one set of parameters", "typeJSON": "Relational fake data with simulated CRUD, pagination and a schema generator", "typeImage": "Placeholders in any size, CC0 photos by seed, progressive and broken images", "typeVideo": "MP4 with Range 206, multi-bitrate HLS and MPEG-DASH", "typeAudio": "Generated tones by frequency, mp3/ogg/wav/flac files and HLS", "typeStream": "SSE, NDJSON, chunked, WebSocket and AI-chat style token streams", "typeGql": "User, Post, Product and Order with subscriptions and partial errors", "latH2": "See cross-region latency before production", "latP": "Pick a source region and every request gets a delay based on real distance. Server-Timing separates the simulated delay from the edge's real latency.", "latNote": "Figures are simulated examples from Bangkok (ap-southeast-7)", "pgH2": "Watch a request travel through CDN, load balancer and nodes", "pgP": "Change the TTL or LB algorithm, take down a node or a whole region, and see the effect in the headers right away", "pgBtn": "Try infra simulation", "qsH2": "No sign-up. Copy a request and run it.", "qsP": "Every endpoint accepts _delay, _error, _region and _seed as query parameters or X-Mock-* headers.", "qsLink": "See all control parameters →", "ratePolicy": "Rate limit policy", "footerNote": "All media is CC0 or self-made", "heroH1": "A mock API that can be slow, fail, and sit far away."}, "zh": {"heroSub": "公开的模拟 API，用于测试 REST 与 GraphQL：JSON、图片、视频、音频和流式数据，并可模拟缓存、负载均衡、CDN 与跨区域延迟。无需注册，立即调用。", "btnStartDocs": "从文档开始", "btnPlayground": "试用基础设施模拟", "runIdle": "点击 Run，向边缘节点发送真实请求", "typesH2": "六种数据类型，同一套参数", "typeJSON": "带关联关系的模拟数据，支持 CRUD、分页和 schema 生成", "typeImage": "任意尺寸的占位图、按 seed 生成的 CC0 照片、渐进式与损坏图片", "typeVideo": "支持 Range 206 的 MP4、多码率 HLS 与 MPEG-DASH", "typeAudio": "按频率生成音调，mp3/ogg/wav/flac 文件与 HLS", "typeStream": "SSE、NDJSON、分块传输、WebSocket 以及 AI 聊天式 token 流", "typeGql": "User、Post、Product、Order，支持订阅与部分错误", "latH2": "上线前先看清跨区域延迟", "latP": "选择源区域，每个请求都会按真实距离加入延迟。Server-Timing 会把模拟延迟与边缘节点的真实延迟分开显示。", "latNote": "列表中的数值为模拟示例，起点为曼谷 (ap-southeast-7)", "pgH2": "观看请求穿过 CDN、负载均衡与节点", "pgP": "切换 TTL、负载均衡算法，关闭节点或整个区域，立即在响应头中看到结果", "pgBtn": "试用基础设施模拟", "qsH2": "无需注册，复制请求即可调用", "qsP": "所有端点都支持 _delay、_error、_region、_seed，可用 query 参数或 X-Mock-* 请求头传入。", "qsLink": "查看全部控制参数 →", "ratePolicy": "限流政策", "footerNote": "所有媒体均为 CC0 或自制", "heroH1": "会变慢、会出错、也会离你很远的模拟 API"}, "ko": {"heroSub": "REST와 GraphQL을 테스트하는 공개 Mock API. JSON, 이미지, 동영상, 오디오, 스트리밍은 물론 캐시, 로드 밸런서, CDN, 리전 간 지연까지 시뮬레이션합니다. 가입 없이 바로 호출하세요.", "btnStartDocs": "문서부터 시작", "btnPlayground": "인프라 시뮬레이션 체험", "runIdle": "Run을 눌러 엣지로 실제 요청을 보내세요", "typesH2": "6가지 데이터 형식, 같은 파라미터", "typeJSON": "관계가 있는 가짜 데이터, CRUD·페이지네이션·스키마 생성기 시뮬레이션", "typeImage": "모든 크기의 플레이스홀더, seed 기반 CC0 사진, 프로그레시브·깨진 이미지", "typeVideo": "Range 206 지원 MP4, 멀티 비트레이트 HLS, MPEG-DASH", "typeAudio": "주파수별 톤 생성, mp3/ogg/wav/flac 파일과 HLS", "typeStream": "SSE, NDJSON, chunked, WebSocket, AI 채팅식 토큰 스트림", "typeGql": "User, Post, Product, Order와 구독 및 부분 오류", "latH2": "프로덕션 전에 리전 간 지연을 확인하세요", "latP": "출발 리전을 고르면 모든 요청에 실제 거리 기반 지연이 더해집니다. Server-Timing에서 시뮬레이션 지연과 엣지의 실제 지연을 구분해 볼 수 있습니다.", "latNote": "목록의 수치는 방콕(ap-southeast-7) 기준 시뮬레이션 예시입니다", "pgH2": "요청이 CDN, 로드 밸런서, 노드를 지나는 모습을 보세요", "pgP": "TTL·LB 알고리즘을 바꾸거나 노드나 리전 전체를 내리고 헤더에서 바로 결과를 확인하세요", "pgBtn": "인프라 시뮬레이션 체험", "qsH2": "가입 없이 요청을 복사해 바로 호출하세요", "qsP": "모든 엔드포인트가 _delay, _error, _region, _seed를 query 파라미터나 X-Mock-* 헤더로 받습니다.", "qsLink": "모든 제어 파라미터 보기 →", "ratePolicy": "요청 한도 정책", "footerNote": "모든 미디어는 CC0 또는 자체 제작입니다", "heroH1": "느려지고, 실패하고, 멀리 있을 수도 있는 Mock API"}, "ja": {"heroSub": "REST と GraphQL をテストできる公開モック API。JSON、画像、動画、音声、ストリーミングに加え、キャッシュ、ロードバランサー、CDN、リージョン間レイテンシもシミュレートします。登録不要ですぐに使えます。", "btnStartDocs": "ドキュメントから始める", "btnPlayground": "インフラシミュレーションを試す", "runIdle": "Run を押してエッジに実際のリクエストを送信", "typesH2": "6 種類のデータ、共通のパラメーター", "typeJSON": "リレーション付きのダミーデータ。CRUD、ページネーション、スキーマ生成に対応", "typeImage": "任意サイズのプレースホルダー、seed で決まる CC0 写真、プログレッシブ画像と壊れた画像", "typeVideo": "Range 206 対応の MP4、マルチビットレート HLS、MPEG-DASH", "typeAudio": "周波数指定のトーン生成、mp3/ogg/wav/flac ファイルと HLS", "typeStream": "SSE、NDJSON、chunked、WebSocket、AI チャット風のトークンストリーム", "typeGql": "User・Post・Product・Order、サブスクリプションと部分エラーに対応", "latH2": "本番前にリージョン間レイテンシを確認", "latP": "送信元リージョンを選ぶと、すべてのリクエストに実際の距離に応じた遅延が加わります。Server-Timing でシミュレーションの遅延とエッジ本来のレイテンシを分けて確認できます。", "latNote": "数値はバンコク (ap-southeast-7) からのシミュレーション例です", "pgH2": "リクエストが CDN、ロードバランサー、ノードを通る様子を見る", "pgP": "TTL や LB のアルゴリズムを切り替え、ノードやリージョンを停止して、結果をすぐにヘッダーで確認", "pgBtn": "インフラシミュレーションを試す", "qsH2": "登録不要。リクエストをコピーしてすぐ実行", "qsP": "すべてのエンドポイントで _delay・_error・_region・_seed を query パラメーターまたは X-Mock-* ヘッダーで指定できます。", "qsLink": "すべての制御パラメーターを見る →", "ratePolicy": "レート制限ポリシー", "footerNote": "すべてのメディアは CC0 または自作です", "heroH1": "遅くなり、失敗し、遠くにもあるモック API"}, "id": {"heroSub": "Mock API publik untuk menguji REST dan GraphQL dengan JSON, gambar, video, audio, dan streaming, plus simulasi cache, load balancer, CDN, dan latensi antar-region. Tanpa daftar, langsung pakai.", "btnStartDocs": "Mulai dari dokumentasi", "btnPlayground": "Coba simulasi infra", "runIdle": "Tekan Run untuk mengirim request sungguhan ke edge", "typesH2": "Enam tipe data, satu set parameter", "typeJSON": "Data palsu berelasi dengan simulasi CRUD, paginasi, dan generator skema", "typeImage": "Placeholder ukuran apa pun, foto CC0 berdasarkan seed, gambar progresif dan rusak", "typeVideo": "MP4 dengan Range 206, HLS multi-bitrate, dan MPEG-DASH", "typeAudio": "Nada sesuai frekuensi, file mp3/ogg/wav/flac, dan HLS", "typeStream": "SSE, NDJSON, chunked, WebSocket, dan token stream ala AI chat", "typeGql": "User, Post, Product, dan Order dengan subscription dan partial error", "latH2": "Lihat latensi antar-region sebelum production", "latP": "Pilih region asal, lalu setiap request mendapat delay sesuai jarak nyata. Server-Timing memisahkan delay simulasi dari latensi edge yang sebenarnya.", "latNote": "Angka di daftar adalah contoh simulasi dari Bangkok (ap-southeast-7)", "pgH2": "Lihat request melewati CDN, load balancer, dan node", "pgP": "Ubah TTL atau algoritme LB, matikan node atau seluruh region, lalu lihat hasilnya langsung di header", "pgBtn": "Coba simulasi infra", "qsH2": "Tanpa daftar. Salin request lalu jalankan.", "qsP": "Semua endpoint menerima _delay, _error, _region, dan _seed sebagai query parameter atau header X-Mock-*.", "qsLink": "Lihat semua control parameter →", "ratePolicy": "Kebijakan rate limit", "footerNote": "Semua media berlisensi CC0 atau buatan sendiri", "heroH1": "Mock API yang bisa lambat, gagal, dan berada jauh"}, "es": {"heroSub": "Una API mock pública para probar REST y GraphQL con JSON, imágenes, video, audio y streaming, además de simular caché, balanceadores de carga, CDN y latencia entre regiones. Sin registro, úsala al instante.", "btnStartDocs": "Empezar por la documentación", "btnPlayground": "Probar la simulación de infra", "runIdle": "Pulsa Run para enviar una petición real al edge", "typesH2": "Seis tipos de datos, los mismos parámetros", "typeJSON": "Datos falsos relacionados con CRUD simulado, paginación y generador de esquemas", "typeImage": "Placeholders de cualquier tamaño, fotos CC0 por seed, imágenes progresivas y rotas", "typeVideo": "MP4 con Range 206, HLS multibitrate y MPEG-DASH", "typeAudio": "Tonos generados por frecuencia, archivos mp3/ogg/wav/flac y HLS", "typeStream": "SSE, NDJSON, chunked, WebSocket y streams de tokens estilo chat de IA", "typeGql": "User, Post, Product y Order con suscripciones y errores parciales", "latH2": "Ve la latencia entre regiones antes de producción", "latP": "Elige una región de origen y cada petición recibe un retraso según la distancia real. Server-Timing separa el retraso simulado de la latencia real del edge.", "latNote": "Las cifras son ejemplos simulados desde Bangkok (ap-southeast-7)", "pgH2": "Mira una petición pasar por CDN, balanceador y nodos", "pgP": "Cambia el TTL o el algoritmo del LB, apaga un nodo o una región entera y mira el efecto en las cabeceras al instante", "pgBtn": "Probar la simulación de infra", "qsH2": "Sin registro. Copia una petición y ejecútala.", "qsP": "Todos los endpoints aceptan _delay, _error, _region y _seed como parámetros query o cabeceras X-Mock-*.", "qsLink": "Ver todos los parámetros de control →", "ratePolicy": "Política de límites", "footerNote": "Todo el contenido multimedia es CC0 o propio", "heroH1": "Una API mock que puede ser lenta, fallar y estar lejos"}, "fr": {"heroSub": "Une API mock publique pour tester REST et GraphQL avec JSON, images, vidéo, audio et streaming, et simuler cache, load balancers, CDN et latence entre régions. Sans inscription, utilisable tout de suite.", "btnStartDocs": "Commencer par la doc", "btnPlayground": "Essayer la simulation d'infra", "runIdle": "Appuyez sur Run pour envoyer une vraie requête à l'edge", "typesH2": "Six types de données, les mêmes paramètres", "typeJSON": "Données factices liées avec CRUD simulé, pagination et générateur de schéma", "typeImage": "Placeholders de toute taille, photos CC0 par seed, images progressives et cassées", "typeVideo": "MP4 avec Range 206, HLS multi-débit et MPEG-DASH", "typeAudio": "Tons générés par fréquence, fichiers mp3/ogg/wav/flac et HLS", "typeStream": "SSE, NDJSON, chunked, WebSocket et flux de tokens façon chat IA", "typeGql": "User, Post, Product et Order avec abonnements et erreurs partielles", "latH2": "Voyez la latence inter-régions avant la production", "latP": "Choisissez une région source et chaque requête reçoit un délai selon la distance réelle. Server-Timing sépare le délai simulé de la latence réelle de l'edge.", "latNote": "Les valeurs sont des exemples simulés depuis Bangkok (ap-southeast-7)", "pgH2": "Suivez une requête à travers CDN, load balancer et nœuds", "pgP": "Changez le TTL ou l'algorithme du LB, coupez un nœud ou une région entière et voyez l'effet immédiatement dans les en-têtes", "pgBtn": "Essayer la simulation d'infra", "qsH2": "Sans inscription. Copiez une requête et lancez-la.", "qsP": "Tous les endpoints acceptent _delay, _error, _region et _seed en paramètres query ou en en-têtes X-Mock-*.", "qsLink": "Voir tous les paramètres de contrôle →", "ratePolicy": "Politique de limitation", "footerNote": "Tous les médias sont CC0 ou faits maison", "heroH1": "Une API mock qui peut être lente, échouer et être loin"}};
+
+const LANGS = [['th', 'ไทย'], ['en', 'English'], ['zh', '中文'], ['ko', '한국어'], ['ja', '日本語'], ['id', 'Bahasa Indonesia'], ['es', 'Español'], ['fr', 'Français']];
+const THEMES = {
+  light: '--bg:#FAEDCD;--surface:#FEFAE0;--ink:#2B1F14;--ink2:#4A3626;--muted:#6B5440;--muted2:#5C4330;--line:#E6CFA4;--line2:#EBD7B0;--tint:#F3DFB8;--link:#8A5A2B;--link-hover:#5C3A1A;--panel:#2B1F14;--on-panel:#FAEDCD;--border-strong:#C9A97E;--track:#F1DDB6;--good:#4F6B3A;--bad:#7A2E1F;color-scheme:light;',
+  dark: '--bg:#17110B;--surface:#221910;--ink:#F6E7C8;--ink2:#E6CFA4;--muted:#C9B08A;--muted2:#D9BE90;--line:#3B2C1E;--line2:#33261A;--tint:#33261A;--link:#E3B585;--link-hover:#F3CFA5;--panel:#0D0906;--on-panel:#FAEDCD;--border-strong:#5C4632;--track:#33261A;--good:#B8D49A;--bad:#F0A08A;color-scheme:dark;'
+};
+const FONTS = { ja: "'Noto Sans JP', ", ko: "'Noto Sans KR', ", zh: "'Noto Sans SC', " };
+const detectLang = () => { try { const have = LANGS.map((l) => l[0]); for (const l of (navigator.languages || [navigator.language || ''])) { const p = String(l).toLowerCase().split('-')[0]; if (have.includes(p)) return p; } } catch (e) {} return 'en'; };
+const detectTheme = () => { try { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; } };
+const loadPref = (k, d) => { try { return window.localStorage.getItem(k) || d; } catch (e) { return d; } };
+const savePref = (k, v) => { try { window.localStorage.setItem(k, v); } catch (e) {} };
+const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+const prefsVals = (self) => {
+  const st = self.state || {};
+  const lang = st.uiLang || loadPref('esapi.lang', '') || detectLang();
+  const theme = st.uiTheme || loadPref('esapi.theme', '') || detectTheme();
+  const t = Object.assign({}, COMMON.th, PAGE.th, COMMON[lang] || {}, PAGE[lang] || {});
+  const font = (FONTS[lang] || '') + "'IBM Plex Sans', 'IBM Plex Sans Thai', 'Noto Sans SC', system-ui, sans-serif";
+  return {
+    t, lang,
+    isDark: theme === 'dark', isLight: theme !== 'dark', darkAria: theme === 'dark' ? 'true' : 'false',
+    themeTitle: theme === 'dark' ? t.toLight : t.toDark,
+    langOptions: LANGS.map(([v, label]) => ({ v, label })),
+    rootStyle: THEMES[theme === 'dark' ? 'dark' : 'light'] + 'min-height: 100vh; background: var(--bg); color: var(--ink); font-family: ' + font + '; font-size: 16px; line-height: 1.6; transition: background-color .3s, color .3s',
+    onLang: (ev) => { const v = ev.target.value; savePref('esapi.lang', v); self.setState({ uiLang: v }); },
+    toggleTheme: () => { const n = theme === 'dark' ? 'light' : 'dark'; savePref('esapi.theme', n); self.setState({ uiTheme: n }); }
+  };
+};
+class Component extends DCLogic {
+  renderVals() { const p = prefsVals(this); return Object.assign(p, this.renderPage(p.t)); }
+  constructor(p) { super(p); this.state = { ran: true, code: 'curl' }; }
+  renderPage(t) {
+
+    const s = this.state;
+    const snippets = {
+      curl: 'curl "https://api.es-api.io/v1/users?limit=3" \\\n  -H "X-Mock-Region: eu-west-1" \\\n  -H "X-Mock-Delay: 200-800" \\\n  -i',
+      fetch: 'const res = await fetch(\n  "https://api.es-api.io/v1/users?limit=3&_error=503:0.2"\n);\nconsole.log(res.headers.get("X-Mock-Cache"));\nconst users = await res.json();',
+      python: 'import requests\n\nr = requests.get(\n    "https://api.es-api.io/v1/users",\n    params={"limit": 3, "_seed": 42, "_locale": "th"},\n)\nprint(r.headers["Server-Timing"])',
+      go: 'req, _ := http.NewRequest("GET",\n  "https://api.es-api.io/v1/stream/sse?count=20", nil)\nreq.Header.Set("X-Mock-Network", "3g")\nres, _ := http.DefaultClient.Do(req)'
+    };
+    const tabs = [['curl', 'cURL'], ['fetch', 'fetch'], ['python', 'Python'], ['go', 'Go']].map(([id, label]) => ({
+      label,
+      pick: () => this.setState({ code: id }),
+      style: 'min-height: 36px; padding: 6px 14px; border: 0; border-radius: 8px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 13px; font-weight: 600; ' + (s.code === id ? 'background: #D4A373; color: #2B1F14' : 'background: transparent; color: #E6CFA4')
+    }));
+    const regions = [
+      ['ap-southeast-7', 'Bangkok', 4], ['ap-southeast-1', 'Singapore', 28], ['ap-northeast-1', 'Tokyo', 72],
+      ['ap-south-1', 'Mumbai', 96], ['eu-central-1', 'Frankfurt', 178], ['eu-west-1', 'Ireland', 192],
+      ['us-west-2', 'Oregon', 186], ['us-east-1', 'Virginia', 228], ['sa-east-1', 'São Paulo', 318]
+    ].map(([code, city, ms]) => ({
+      code, city, ms: ms + ' ms',
+      bar: 'height: 10px; border-radius: 5px; width: ' + Math.max(3, ms / 330 * 100) + '%; background: ' + (ms < 100 ? '#8A5A2B' : '#D4A373')
+    }));
+    return {
+      ran: s.ran, idle: !s.ran,
+      runLabel: s.ran ? 'Run again' : 'Run',
+      run: () => this.setState({ ran: true }),
+      responseJson: '{\n  "data": [\n    { "id": 1, "name": "สมชาย ใจดี", "city": "Chon Buri" },\n    { "id": 2, "name": "Mina Park", "city": "Seoul" },\n    { "id": 3, "name": "Alex Moreau", "city": "Lyon" }\n  ],\n  "meta": { "page": 1, "limit": 3, "seed": 42 }\n}',
+      types: [
+        { name: 'JSON', tag: 'REST', desc: t.typeJSON, path: 'GET /v1/users?limit=10' },
+        { name: 'Image', tag: 'MEDIA', desc: t.typeImage, path: 'GET /v1/image/800x600?format=webp' },
+        { name: 'Video', tag: 'MEDIA', desc: t.typeVideo, path: 'GET /v1/video/hls/master.m3u8' },
+        { name: 'Audio', tag: 'MEDIA', desc: t.typeAudio, path: 'GET /v1/audio/tone?freq=440' },
+        { name: 'Streaming', tag: 'SSE · WS', desc: t.typeStream, path: 'GET /v1/stream/llm?tokens=200' },
+        { name: 'GraphQL', tag: 'GQL', desc: t.typeGql, path: 'POST /v1/graphql' }
+      ],
+      regions, tabs, snippet: snippets[s.code]
+    };
+  }
+}
+</script>
+</body>
+</html>

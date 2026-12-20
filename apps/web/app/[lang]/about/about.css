@@ -1,0 +1,10 @@
+/*
+ * Only the About page's flow arrows use this keyframe (design: `dash`), so it
+ * lives here instead of globals.css. The global reduced-motion rule uses
+ * !important, so it still stops this animation.
+ */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}

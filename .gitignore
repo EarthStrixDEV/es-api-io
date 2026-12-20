@@ -1,0 +1,8 @@
+node_modules
+.turbo
+.next
+out
+dist
+.wrangler
+.dev.vars
+*.log
